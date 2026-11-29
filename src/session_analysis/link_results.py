@@ -22,18 +22,25 @@ RUNS = {
     "r3_moderate":    ("ack, net priority 0", "alerts_log_r3.csv", {"events_r3_moderate.csv": "d4e8"}),
     "outage_stop":    ("ack, net priority 0", "alerts_log_outage_stop.csv", {"events_outage_stop.csv": "b1e7"}),
     "outage_suspend": ("ack, net priority 0", "alerts_log_outage_suspend.csv", {"events_outage_suspend.csv": "3163"}),
+    # Gate 2, worn falls, model v3 (27-28 Nov 2026)
+    "g2_strong":       ("ack, v3", "alerts_log_g2_strong_a.csv", {"events_g2_strong_a.csv": "ac5c"}),
+    "g2_strong_extra": ("ack, v3", "alerts_log_g2_strong_b.csv", {"events_g2_strong_b.csv": "cd76"}),
+    "g2_second":       ("ack, v3", "alerts_log_g2_second.csv", {"events_g2_second.csv": "7e9e"}),
+    "g2_weak":         ("ack, v3", "alerts_log_g2_weak_ab.csv", {"events_g2_weak_a.csv": "a61a",
+                                                                 "events_g2_weak_b.csv": "f84d"}),
+    "g2_weak_last":    ("ack, v3", "alerts_log_g2_weak_c.csv", {"events_g2_weak_c.csv": "3430"}),
 }
 SENT = {"fall": "SENT", "escalate": "ESC_SENT", "cancel": "OK_SENT"}
 
 
 def expected_messages(ev):
     """(fall id, event, detection ms) for every message the watch should have sent."""
-    out, falls, last = [], {}, None
+    out, falls, last = [], {}, 0
     for r in ev.itertuples():
-        if r.kind == "IMPACT" and r.called == "FALL":
-            last = int(r.id); falls[last] = r.boot_ms
+        if r.kind == "IMPACT" and r.called == "FALL":      # fall ids count falls only
+            last += 1; falls[last] = r.boot_ms
             out.append([last, "fall", r.boot_ms])
-        elif r.kind == "CANCEL" and last is not None:      # cancelled in the window: nothing sent
+        elif r.kind == "CANCEL" and last:      # cancelled in the window: nothing sent
             out = [m for m in out if not (m[0] == last and m[1] == "fall")]
         elif r.kind == "POSTFALL" and r.called == "ESCALATED":
             out.append([int(r.id), "escalate", falls[int(r.id)]])

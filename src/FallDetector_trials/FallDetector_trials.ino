@@ -246,6 +246,8 @@ static void decide(char model, const float *z) {
     float p = model == 'F' ? fd_predict_fusion(pw.w, z) : pw.p_wrist;
     float thr = model == 'F' ? fd_threshold_fusion() : fd_threshold();
     int fell = p >= thr;
+    bool upright = fell && model == 'F' && fd_waist_upright(z);   // waist check
+    if (upright) fell = 0;
     bool suppressed = false;
     if (fell && last_label != 0 && millis() - trial_start_ms < TRIAL_WINDOW_MS) {
         if (trial_fall_called) { fell = 0; suppressed = true; }    // one FALL per trial window
@@ -256,7 +258,7 @@ static void decide(char model, const float *z) {
     e.id = id; e.sec = millis() / 1000; e.peak = pw.peak; e.p = p; e.fall = fell != 0; e.model = model;
     char line[420];
     int n = snprintf(line, sizeof line, "IMPACT,%lu,%u,%.3f,%.4f,%s", (unsigned long)millis(), (unsigned)id,
-                     pw.peak, p, fell ? "FALL" : suppressed ? "suppressed" : "ignored");
+                     pw.peak, p, fell ? "FALL" : suppressed ? "suppressed" : upright ? "upright" : "ignored");
     for (int k = 0; k < 14; k++) n += snprintf(line + n, sizeof line - n, ",%.4f", pw.w[k]);
     n += snprintf(line + n, sizeof line - n, ",%c,%.4f", model, pw.p_wrist);
     for (int k = 0; k < 15; k++) n += model == 'F' ? snprintf(line + n, sizeof line - n, ",%.4f", z[k]) : snprintf(line + n, sizeof line - n, ",");
@@ -264,7 +266,7 @@ static void decide(char model, const float *z) {
     log_line(line);
     ev_count = id;
     Serial.printf("# impact #%u %.1f g  p=%.2f (%c, wrist %.2f)  %s\n", (unsigned)id, pw.peak, p, model, pw.p_wrist,
-                  fell ? "FALL" : suppressed ? "suppressed" : "ignored");
+                  fell ? "FALL" : suppressed ? "suppressed" : upright ? "upright" : "ignored");
     if (fell) on_fall_detected(p, pw.peak);
 }
 

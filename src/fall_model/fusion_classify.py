@@ -29,6 +29,15 @@ MODELS = {
 }
 
 
+# Waist check: no fall while the waist stays upright and still.
+GATE_TILT_DEG = 30.0
+GATE_PEAK_G = 1.5
+
+
+def upright(win):
+    return (win.z_tilt_deg < GATE_TILT_DEG) & (win.z_peak < GATE_PEAK_G)
+
+
 def make_rf():   # same settings as the deployed wrist model
     return RandomForestClassifier(100, max_depth=6, min_samples_leaf=3, class_weight="balanced",
                                   random_state=0, n_jobs=2)
@@ -61,14 +70,17 @@ def evaluate(cols):
                 top_features=", ".join(top.index))
 
 
-def loso_scores(cols):
+def loso_scores(cols, gate=False):
     """Highest window probability per trial (0 if no window), each subject scored by a model
-    trained on the others. Returns fall-trial scores (sorted) and non-fall-trial scores."""
+    trained on the others. With gate=True, windows that pass the waist check score 0.
+    Returns fall-trial scores (sorted) and non-fall-trial scores."""
     X = W[cols].fillna(W[cols].median())
     p = np.zeros(len(W))
     for s in W.subject.unique():
         tr, te = W.subject != s, W.subject == s
         p[te.values] = make_rf().fit(X[tr], W.label[tr]).predict_proba(X[te])[:, 1]
+    if gate:
+        p[upright(W).values] = 0
     score = W.assign(p=p).groupby("trial").p.max().reindex(T.trial).fillna(0).values
     return np.sort(score[T.is_fall.values == 1]), score[T.is_fall.values == 0]
 

@@ -4,8 +4,10 @@
 #include <stdint.h>
 #define FF_N_TREES 100
 #define FF_N_FEATURES 29
-#define FF_THRESHOLD 0.348f
+#define FF_THRESHOLD 0.324f
 #define FF_DH_FILL -0.1736f
+#define FF_GATE_TILT_DEG 30.0f
+#define FF_GATE_PEAK_G 1.5f
 /* feature order: w_peak, w_pre_min, w_pre_std, w_pre_max, w_post_dev, w_post_std, w_post_max, w_jerk, w_gyr_peak, w_gyr_pre, w_gyr_post, w_gyr_post_late, w_tilt_deg, w_dur_hi, z_peak, z_pre_min, z_pre_std, z_pre_max, z_post_dev, z_post_std, z_post_max, z_jerk, z_gyr_peak, z_gyr_pre, z_gyr_post, z_gyr_post_late, z_tilt_deg, z_dur_hi, dh_m */
 static const uint16_t FF_ROOT[100] = {
 0,35,76,113,152,187,228,269,302,337,376,409,450,491,536,575,616,663,704,729,766,795,830,861,896,949,986,1021,1064,1109,1144,1179,1224,1271,1310,1351,1390,1423,1448,1483,1518,1559,1588,1621,1650,1679,1718,1759,1806,1833,1870,1903,1948,1999,2036,2071,2108,2143,2188,2229,2270,2309,2338,2371,2404,2441,2476,2519,2552,2587,2626,2671,2704,2729,2762,2799,2832,2867,2912,2935,2978,3011,3048,3079,3116,3145,3186,3219,3254,3303,3350,3399,3436,3469,3494,3541,3576,3611,3648,3691

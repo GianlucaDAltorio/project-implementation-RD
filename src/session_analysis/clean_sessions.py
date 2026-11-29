@@ -22,6 +22,11 @@ SESSIONS = {
     "r2_events_001.csv": {"void": [12, 44]},
     "r3_events_001.csv": {"void": []},
     "r3_events_002.csv": {"void": [16]},               # trial 16: fall mark pressed by mistake
+    "r4_events_001.csv": {"void": [8, 9]},             # 9: stray press at the start of 8; 11 repeats 8
+    "r5_events_001.csv": {"void": [6, 12]},            # 22 marks for 20 trials: first five kept in each block
+    "r5_events_002.csv": {"void": []},
+    "r5_events_003.csv": {"void": []},
+    "r5_events_004.csv": {"void": []},                 # slow falls, reported apart from the formal 20
 }
 
 

@@ -1,7 +1,7 @@
 """Trains the fused wrist + waist + barometer model and exports it as C arrays.
 
 The threshold is set automatically: the highest one that misses at most 5% of falls when
-every subject is scored by a model trained on the others. The deployed model is then
+every subject is scored by a model trained on the others, with the waist check applied. The deployed model is then
 trained on all subjects. Writes src/FallDetector_trials/fall_model_fusion.h and
 data/features/fusion_reference.csv for fusion_parity.py.
 
@@ -10,7 +10,7 @@ Usage: python fusion_export_c.py      (after fusion_windows.py)
 import numpy as np
 import pandas as pd
 
-from fusion_classify import MODELS, T, W, loso_scores, make_rf, threshold_at
+from fusion_classify import GATE_PEAK_G, GATE_TILT_DEG, MODELS, T, W, loso_scores, make_rf, threshold_at
 from load_wrist import FEATURES, ROOT
 
 MISS = 0.05
@@ -27,7 +27,7 @@ def arr(name, typ, xs, fmt):
     return f"static const {typ} {name}[{len(xs)}] = {{\n" + ",".join(fmt % x for x in xs) + "\n};\n"
 
 
-falls, nonfalls = loso_scores(F)
+falls, nonfalls = loso_scores(F, gate=True)
 thr = round(float(threshold_at(falls, MISS)), 3)
 fa = (nonfalls >= thr).mean()
 dh_fill = float(W.dh_m.median())
@@ -53,7 +53,8 @@ with open(MODEL_H, "w") as f:
             f"/* Trained on {len(T)} paired trials ({int(T.is_fall.sum())} falls) from {T.subject.nunique()} subjects; "
             f"{len(W)} impact windows. */\n#pragma once\n#include <stdint.h>\n")
     f.write(f"#define FF_N_TREES {len(roots)}\n#define FF_N_FEATURES {len(F)}\n#define FF_THRESHOLD {thr}f\n"
-            f"#define FF_DH_FILL {fl(dh_fill)}f\n")
+            f"#define FF_DH_FILL {fl(dh_fill)}f\n"
+            f"#define FF_GATE_TILT_DEG {fl(GATE_TILT_DEG)}f\n#define FF_GATE_PEAK_G {fl(GATE_PEAK_G)}f\n")
     f.write("/* feature order: " + ", ".join(F) + " */\n")
     f.write(arr("FF_ROOT", "uint16_t", roots, "%d") + arr("FF_FEAT", "int8_t", feat, "%d") +
             arr("FF_THR", "float", [fl(x) + "f" for x in th], "%s") +
@@ -62,5 +63,5 @@ with open(MODEL_H, "w") as f:
 
 ref = W.assign(p=rf.predict_proba(X)[:, 1]).sample(min(200, len(W)), random_state=1)
 ref[["trial", "idx", "p"] + F].to_csv(FEATURES / "fusion_reference.csv", index=False)
-print(f"threshold {thr} (leave one subject out: miss <= {MISS:.0%}, false alarms {fa:.1%})")
+print(f"threshold {thr} with waist check (leave one subject out: miss <= {MISS:.0%}, false alarms {fa:.1%})")
 print("nodes:", len(feat), "approx flash KB:", round(len(feat) * 13 / 1024, 1))

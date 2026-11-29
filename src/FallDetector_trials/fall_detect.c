@@ -32,6 +32,10 @@ float fd_predict_fusion(const float *wrist14, const float *waist15) {
 
 float fd_threshold_fusion(void) { return FF_THRESHOLD; }
 
+int fd_waist_upright(const float *waist15) {
+    return waist15[12] < FF_GATE_TILT_DEG && waist15[0] < FF_GATE_PEAK_G;
+}
+
 float fd_threshold(void) { return FM_THRESHOLD; }
 
 int fd_push(fd_t *d, float ax, float ay, float az, float gx, float gy, float gz) {

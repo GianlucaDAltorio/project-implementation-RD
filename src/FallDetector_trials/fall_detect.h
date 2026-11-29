@@ -28,3 +28,5 @@ float fd_threshold(void);   /* decision threshold on the fall probability */
 /* waist15 = the waist board's 14 features followed by its height change in metres */
 float fd_predict_fusion(const float *wrist14, const float *waist15);
 float fd_threshold_fusion(void);
+/* 1 if the waist stayed upright: not a fall */
+int   fd_waist_upright(const float *waist15);
