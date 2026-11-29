@@ -1,0 +1,122 @@
+# Running
+# SD: session 2 -> /events_002.csv
+# rate=239.9 Hz (want 238)  |a|=1.00 g  |g|=49.7 dps  read_fail=0  falls=0  raw_drop=0
+# WiFi OK  IP=10.0.0.177  RSSI=-66 dBm
+# MQTT connected
+# waist board connected
+# waist link interval 50.00 ms
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=12.5 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=7.0 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.5 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.5 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=2.4 dps  read_fail=0  falls=0  raw_drop=0
+# impact #1 8.3 g  p=0.38 (F, wrist 0.36)  upright
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.7 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.6 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=1.01 g  |g|=13.2 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=2.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=2.3 dps  read_fail=0  falls=0  raw_drop=0
+# impact #2 8.2 g  p=0.39 (F, wrist 0.58)  upright
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.6 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.6 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=3.2 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=1.18 g  |g|=102.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.7 dps  read_fail=0  falls=0  raw_drop=0
+# impact #3 8.9 g  p=0.44 (F, wrist 0.85)  upright
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.5 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.91 g  |g|=138.9 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.6 dps  read_fail=0  falls=0  raw_drop=0
+# impact #4 8.6 g  p=0.43 (F, wrist 0.44)  upright
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.5 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.3 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.7 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.96 g  |g|=200.0 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.5 dps  read_fail=0  falls=0  raw_drop=0
+# impact #5 7.0 g  p=0.40 (F, wrist 0.38)  upright
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.8 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.9 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.94 g  |g|=241.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.2 dps  read_fail=0  falls=0  raw_drop=0
+# impact #6 6.5 g  p=0.40 (F, wrist 0.60)  upright
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=24.0 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.2 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=27.3 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=3.1 dps  read_fail=0  falls=0  raw_drop=0
+# impact #7 7.7 g  p=0.40 (F, wrist 0.41)  upright
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.6 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=2.7 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.2 dps  read_fail=0  falls=0  raw_drop=0
+# impact #8 8.3 g  p=0.41 (F, wrist 0.65)  upright
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.3 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.0 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.0 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=5.9 dps  read_fail=0  falls=0  raw_drop=0
+# impact #9 8.7 g  p=0.44 (F, wrist 0.79)  upright
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=11.0 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.6 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=1.50 g  |g|=216.0 dps  read_fail=0  falls=0  raw_drop=0
+# impact #10 8.0 g  p=0.43 (F, wrist 0.52)  upright
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.2 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.3 dps  read_fail=0  falls=0  raw_drop=0
+# rate=236.0 Hz (want 238)  |a|=0.99 g  |g|=1.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=239.8 Hz (want 238)  |a|=1.08 g  |g|=104.4 dps  read_fail=0  falls=0  raw_drop=0
+# impact #11 4.7 g  p=0.31 (F, wrist 0.48)  ignored
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.2 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.2 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.9 dps  read_fail=0  falls=0  raw_drop=0
+# impact #12 6.2 g  p=0.38 (F, wrist 0.63)  upright
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=2.1 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.7 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.7 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.3 dps  read_fail=0  falls=0  raw_drop=0
+# impact #13 5.9 g  p=0.34 (F, wrist 0.59)  upright
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.5 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.8 dps  read_fail=0  falls=0  raw_drop=0
+# impact #14 8.0 g  p=0.43 (F, wrist 0.39)  upright
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.1 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.1 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.1 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=1.24 g  |g|=78.8 dps  read_fail=0  falls=0  raw_drop=0
+# impact #15 7.7 g  p=0.43 (F, wrist 0.39)  upright
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.3 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=1.09 g  |g|=231.3 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.2 dps  read_fail=0  falls=0  raw_drop=0
+# impact #16 6.2 g  p=0.37 (F, wrist 0.62)  upright
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.1 dps  read_fail=0  falls=0  raw_drop=0
+# rate=239.8 Hz (want 238)  |a|=0.99 g  |g|=1.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=2.5 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=2.6 dps  read_fail=0  falls=0  raw_drop=0
+# impact #17 6.5 g  p=0.40 (F, wrist 0.50)  upright
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=3.3 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=2.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=1.10 g  |g|=23.9 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.7 dps  read_fail=0  falls=0  raw_drop=0
+# impact #18 8.1 g  p=0.45 (F, wrist 0.49)  upright
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.8 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.8 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.83 g  |g|=268.5 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=2.3 dps  read_fail=0  falls=0  raw_drop=0
+# impact #19 7.7 g  p=0.42 (F, wrist 0.69)  upright
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=2.3 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=2.5 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=1.19 g  |g|=126.1 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=1.3 dps  read_fail=0  falls=0  raw_drop=0
+# impact #20 8.0 g  p=0.42 (F, wrist 0.67)  upright
+# rate=240.0 Hz (want 238)  |a|=0.99 g  |g|=8.5 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.98 g  |g|=14.2 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=1.02 g  |g|=11.4 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=1.02 g  |g|=38.1 dps  read_fail=0  falls=0  raw_drop=0
+# rate=240.0 Hz (want 238)  |a|=0.90 g  |g|=49.1 dps  read_fail=0  falls=0  raw_drop=0

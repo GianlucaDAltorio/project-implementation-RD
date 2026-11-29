@@ -36,6 +36,9 @@
 #include <WiFi.h>
 #include <PubSubClient.h>
 #include <BLEDevice.h>
+#if defined(CONFIG_NIMBLE_ENABLED)
+#include <host/ble_gap.h>
+#endif
 #include <time.h>
 #include <sys/time.h>
 #include "secrets.h"
@@ -99,6 +102,8 @@ static void bleTask(void *);
 #define WB_REQ       "930fee35-698a-4c8e-8888-387e4d8b6a77"
 #define WB_FEAT      "930fee35-698a-4c8e-8888-387e4d8b6a78"
 #define WB_TIMEOUT_MS 1200      // wait this long for the waist features, then use the wrist model
+#define BLE_FAST     1          // 1 = ask for a 7.5-15 ms connection interval and poll every 10 ms
+#define WB_POLL_MS   (BLE_FAST ? 10 : 25)   // wait between reads of the waist features
 #define ACK_TIMEOUT_MS 3000     // no ack by then: reconnect and send again
 
 Arduino_DataBus *bus = new Arduino_ESP32QSPI(LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);
@@ -153,6 +158,8 @@ static volatile bool wb_req_pending = false;
 static volatile uint32_t wb_req_id = 0, wb_req_peak_ms = 0, wb_resp_id = 0;
 static volatile int wb_resp_status = -1;     // 0 ok, 1 window not in the waist buffer
 static float wb_resp[15];                    // 14 waist features + height change (m)
+static volatile uint16_t ble_int = 0;        // connection interval in effect, 1.25 ms units
+static volatile bool ble_int_new = false;    // set by the Bluetooth task, logged by core 1
 
 // Impact window waiting for the waist features (core 1)
 struct Pending { bool active, asked; uint32_t id, t0; float w[14], p_wrist, peak; };
@@ -336,6 +343,13 @@ void setup() {
 }
 
 void loop() {
+    if (ble_int_new) {
+        ble_int_new = false;
+        char line[64];
+        snprintf(line, sizeof line, "BLE,%lu,,%.2f,,INTERVAL_MS,,,,,,,,,,,,,,", (unsigned long)millis(), ble_int * 1.25f);
+        log_line(line);
+        Serial.printf("# waist link interval %.2f ms\n", ble_int * 1.25f);
+    }
     int64_t now = esp_timer_get_time();
     int guard = 0;
     while ((double)now >= next_us && guard < 8) {
@@ -639,7 +653,17 @@ static void bleTask(void *) {
                     BLERemoteService *svc = client->getService(WB_SERVICE);
                     req = svc ? svc->getCharacteristic(WB_REQ) : nullptr;
                     feat = svc ? svc->getCharacteristic(WB_FEAT) : nullptr;
-                    if (req && feat) { wb_state = 1; Serial.println("# waist board connected"); }
+                    if (req && feat) {
+#if BLE_FAST
+                        client->updateConnParams(6, 12, 0, 400);   // 7.5-15 ms (1.25 ms units), timeout 4 s (10 ms units)
+#endif
+#if defined(CONFIG_NIMBLE_ENABLED)
+                        vTaskDelay(pdMS_TO_TICKS(1000));           // let the change take effect, then log it
+                        ble_gap_conn_desc desc;
+                        if (ble_gap_conn_find(client->getConnId(), &desc) == 0) { ble_int = desc.conn_itvl; ble_int_new = true; }
+#endif
+                        wb_state = 1; Serial.println("# waist board connected");
+                    }
                     else client->disconnect();
                 }
             }
@@ -653,8 +677,8 @@ static void bleTask(void *) {
             snprintf(msg, sizeof msg, "%u,%lu", (unsigned)id, (unsigned long)(millis() - wb_req_peak_ms));
             int status = -1;
             if (req->writeValue((uint8_t *)msg, strlen(msg), true)) {
-                for (int t = 0; t < 40 && status < 0; t++) {             // up to about 1 s; the board
-                    vTaskDelay(pdMS_TO_TICKS(25));                       // waits until its window is complete
+                for (int t = 0; t < 1000 / WB_POLL_MS && status < 0; t++) {   // up to about 1 s; the board
+                    vTaskDelay(pdMS_TO_TICKS(WB_POLL_MS));                    // waits until its window is complete
                     String v = feat->readValue();
                     unsigned rid; int st, used = 0;
                     if (sscanf(v.c_str(), "%u,%d%n", &rid, &st, &used) == 2 && rid == id) {
