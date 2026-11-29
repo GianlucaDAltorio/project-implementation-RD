@@ -1,0 +1,7 @@
+kind,boot_ms,id,peak_g,p,called,peak,pre_min,pre_std,pre_max,post_dev,post_std,post_max,jerk,gyr_peak,gyr_pre,gyr_post,gyr_post_late,tilt_deg,dur_hi,model,p_wrist,z_peak,z_pre_min,z_pre_std,z_pre_max,z_post_dev,z_post_std,z_post_max,z_jerk,z_gyr_peak,z_gyr_pre,z_gyr_post,z_gyr_post_late,z_tilt_deg,z_dur_hi,dh_m,wait_ms
+START,952,1,,,POWERON,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+IMPACT,84354,4,6.208,0.6804,FALL,6.2078,0.4299,0.5879,5.6879,0.0467,0.0095,1.0093,348.0092,519.6201,108.1101,29.8303,4.8058,15.0515,0.1807,F,0.7773,2.6106,0.573,0.3031,2.4549,0.0354,0.02,1.0663,99.564,160.06,51.673,18.177,6.0963,54.89,0.063,-0.1263,350.0
+ALERT,124994,1,6.208,0.6804,SENT,,2.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+POSTFALL,204355,1,120.0,76.0,MOVED,119.4,0.6,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+RESOLVE,207815,1,123.5,,BOOT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+ALERT,235961,1,6.208,0.6804,OK_SENT,,3.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

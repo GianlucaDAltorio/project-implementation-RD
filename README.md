@@ -29,11 +29,15 @@ Watch test sessions, one wearer, scripted falls and non-fall movements (`data/se
 | Round 2, non-falls | v2 | 20 | 11 false alarms |
 | Round 3, real falls | fused wrist + waist | 20 | 20 detected |
 | Round 3, non-falls | fused wrist + waist | 20 | 11 false alarms; the wrist model alone would have raised 18 |
+| Gate 2 baseline, non-falls | fused wrist + waist | 20 | 10 false alarms; wrist alone 12 |
+| v3, real falls | fused + waist check | 20 | 20 detected; wrist alone would have missed 1 |
+| v3, slow falls | fused + waist check | 5 | 5 detected; wrist alone would have missed 1 |
+| v3, non-falls | fused + waist check | 20 | 5 false alarms (3 of them hard sits); wrist alone 12 |
 
-The false-alarm rate is far above the under-10% target in every round. The round 3 movements were harsher than round 2's, so the two rounds' counts are not directly comparable, and the sample sizes are too small to show that the miss-rate target is met.
+The false-alarm rate is above the under-10% target in every round. The round 3 movements were harsher than round 2's, so the two rounds' counts are not directly comparable. From the Gate 2 baseline on, the non-fall trials follow a fixed activity list. The sample sizes are too small to show that the miss-rate target is met.
 
-- **Alert delivery (REQ-FD-02):** every alert arrived over strong, moderate and weak links once the Pi acknowledged messages and the watch resent them. Broker outages of 10-20 s push delivery to 28-61 s. Details in `data/sessions/link/README.md`.
-- **Post-fall check (REQ-FD-06):** on a dropped watch, 5 of 5 still trials escalated after 60 s and 5 of 5 recovery trials did not. Details in `data/sessions/postfall/README.md`.
+- **Alert delivery (REQ-FD-02):** every alert arrived over strong, moderate and weak links once the Pi acknowledged messages and the watch resent them. Broker outages of 10-20 s push delivery to 28-61 s. Worn, with model v3, 34 of 34 alerts arrived and 31 within 25 s; the three late ones (30-50 s) were held up on the watch before sending, on a busy home network and at the weakest signal reached (about -79 dBm). Details in `data/sessions/link/README.md`.
+- **Post-fall check (REQ-FD-06):** on a dropped watch, 5 of 5 still trials escalated after 60 s and 5 of 5 recovery trials did not. Worn, 15 of 15 still trials escalated and 13 of 13 recovery trials did not; breathing did not reset the stillness timer. Details in `data/sessions/postfall/README.md`.
 
 ## Reproducing
 
@@ -45,4 +49,4 @@ Requires Python 3 (`requirements.txt`) and gcc for the parity checks. Run everyt
 
 ## Status
 
-The proof-of-concept wrist detector runs on the watch and logs test trials to SD. The MQTT alert path to the Pi works, with acknowledgements and resending, and the 60 s post-fall check passed its 10 trials. With the waist board worn, the fused model detected 20 of 20 falls and cut false alarms from 18 to 11 of 20 compared with the wrist alone on the same movements. The false-alarm rate is still far above target.
+The proof-of-concept wrist detector runs on the watch and logs test trials to SD. The MQTT alert path to the Pi works, with acknowledgements and resending, and the 60 s post-fall check passed on a dropped watch and worn. With the waist board worn, the fused model detected 20 of 20 falls and cut false alarms from 18 to 11 of 20 compared with the wrist alone on the same movements. Version 3 adds a waist check (no fall while the waist stays upright): it detected 20 of 20 falls and 5 of 5 slow falls, and cut false alarms to 5 of 20. Hard sits cause most of the rest, so the false-alarm rate is still above target. Worn alert delivery met the 25 s limit in 31 of 34 trials.
