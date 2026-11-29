@@ -16,7 +16,7 @@ BMP280 on a breadboard.
 | GPIO 22 | SCL | SCL |
 | 3V3 | | CSB |
 
-Board: ESP32 Dev Module. No extra libraries. Check the wiring first with `src/waist_sensor_test`.
+Board: ESP32 Dev Module, board package "esp32 by Espressif" 3.3.11. No extra libraries. Check the wiring first with `src/waist_sensor_test`.
 
 ## Use
 

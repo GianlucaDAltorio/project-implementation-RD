@@ -16,12 +16,13 @@
  * Each message is resent until the Pi acknowledges it on pi/dashboard/ack.
  *
  * BOOT button: 1 press = fall trial, 2 presses = non-fall trial, hold 1 s = void the
- * trial, press during an alert = cancel. Only the first FALL in a trial raises an alert.
+ * trial, press during an alert = cancel. Presses during a running trial are ignored.
+ * Only the first FALL in a trial raises an alert.
  *
  * SD log and MQTT message formats are in README.md. Wi-Fi and broker settings go in
  * secrets.h (copy secrets_example.h).
  *
- * Board: ESP32S3 Dev Module, USB CDC On Boot enabled, OPI PSRAM.
+ * Board: ESP32S3 Dev Module (esp32 by Espressif 3.3.11), USB CDC On Boot enabled, OPI PSRAM.
  * Libraries: SensorLib 0.3.1, Arduino_GFX 1.6.0, PubSubClient 2.8.
  */
 #include <Arduino.h>
@@ -288,6 +289,8 @@ static void try_decide() {
     }
 }
 
+static bool trial_running(uint32_t t) { return last_label != 0 && t - trial_start_ms < TRIAL_WINDOW_MS; }
+
 static void emit_mark(uint32_t t_ms, bool is_fall_trial) {
     n_marks++; last_label = is_fall_trial ? 1 : 2; trial_start_ms = t_ms; trial_fall_called = false;
     char line[96];
@@ -409,6 +412,8 @@ void loop() {
             log_line(line);
         } else if (nowm < no_mark_until) {
             /* too soon after a cancel */
+        } else if (trial_running(nowm)) {
+            Serial.println("# trial running, press ignored (hold to void)");
         } else if (pend_ms && nowm - pend_ms < DOUBLE_PRESS_MS) {
             emit_mark(pend_ms, false); pend_ms = 0;               // second press: non-fall trial, stamped at the first press
         } else {
@@ -416,7 +421,7 @@ void loop() {
         }
     }
     btn_prev = b;
-    if (pend_ms && millis() - pend_ms >= DOUBLE_PRESS_MS) { emit_mark(pend_ms, true); pend_ms = 0; }   // no second press: fall trial
+    if (pend_ms && !b && millis() - pend_ms >= DOUBLE_PRESS_MS) { emit_mark(pend_ms, true); pend_ms = 0; }   // released, no second press: fall trial
     if (b && !hold_done && nowm - btn_down_ms >= HOLD_MS) {      // held: void the current trial
         hold_done = true; pend_ms = 0;
         if (last_label != 0) {

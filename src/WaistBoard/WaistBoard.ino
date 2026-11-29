@@ -13,7 +13,7 @@
  * its orientation does not matter.
  *
  * Wiring: SDA GPIO 21, SCL GPIO 22, both sensors on 3V3, MPU6050 AD0 and BMP280 SDO to GND.
- * Board: ESP32 Dev Module. No extra libraries. Serial Monitor at 115200 baud.
+ * Board: ESP32 Dev Module (esp32 by Espressif 3.3.11). No extra libraries. Serial Monitor at 115200 baud.
  */
 #include <Wire.h>
 #include <BLEDevice.h>

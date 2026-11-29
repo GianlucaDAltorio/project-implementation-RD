@@ -44,6 +44,7 @@ The false-alarm rate is above the under-10% target in every round. The round 3 m
 Requires Python 3 (`requirements.txt`) and gcc for the parity checks. Run everything from the repository root.
 
 - Models: `src/fall_model/README.md`.
+- Firmware (Arduino IDE, board package esp32 by Espressif 3.3.11): `src/FallDetector_trials/README.md` (watch) and `src/WaistBoard/README.md` (waist board).
 - Alert path (broker, watch, Pi): `src/dashboard/README.md`.
 - Scoring the watch logs: `python src/session_analysis/clean_sessions.py`, then `python src/session_analysis/analyze_session.py`.
 
