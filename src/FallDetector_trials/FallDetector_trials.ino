@@ -23,7 +23,7 @@
  * secrets.h (copy secrets_example.h).
  *
  * Board: ESP32S3 Dev Module (esp32 by Espressif 3.3.11), USB CDC On Boot enabled, OPI PSRAM.
- * Libraries: SensorLib 0.3.1, Arduino_GFX 1.6.0, PubSubClient 2.8.
+ * Libraries: SensorLib 0.3.1, GFX Library for Arduino (Arduino_GFX) 1.6.5, PubSubClient 2.8.
  */
 #include <Arduino.h>
 #include <Wire.h>

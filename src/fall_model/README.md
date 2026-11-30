@@ -4,7 +4,7 @@ Training pipeline for the wrist and fused fall classifiers: FallAllD to features
 
 ## Wrist model
 
-Requires Python 3 with the packages in `requirements.txt` (tested with Python 3.13, numpy 2.5, pandas 3.0, scipy 1.18, scikit-learn 1.9) and gcc for the parity check.
+Setup (Python packages, gcc): `SETUP_ANALYSIS.md` at the repository root.
 
 1. Create the FallAllD subset as described in `data/fallalld/README.md` (`data/fallalld/my_subset_v2`).
 2. `python src/fall_model/build_features.py` whole-trial features and the subject split to `data/features/features.csv`.

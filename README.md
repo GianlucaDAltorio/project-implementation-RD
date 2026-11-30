@@ -36,17 +36,14 @@ Watch test sessions, one wearer, scripted falls and non-fall movements (`data/se
 
 The false-alarm rate is above the under-10% target in every round. The round 3 movements were harsher than round 2's, so the two rounds' counts are not directly comparable. From the Gate 2 baseline on, the non-fall trials follow a fixed activity list. The sample sizes are too small to show that the miss-rate target is met.
 
-- **Alert delivery (REQ-FD-02):** every alert arrived over strong, moderate and weak links once the Pi acknowledged messages and the watch resent them. Broker outages of 10-20 s push delivery to 28-61 s. Worn, with model v3, 34 of 34 alerts arrived and 31 within 25 s; the three late ones (30-50 s) were held up on the watch before sending, on a busy home network and at the weakest signal reached (about -79 dBm). Details in `data/sessions/link/README.md`. With the default 50 ms Bluetooth interval the waist board's reply took 185-485 ms (4 of 20 within the 200 ms sub-budget); with a 15 ms interval it took 67-155 ms (20 of 20). Details in `data/sessions/ble/README.md`.
+- **Alert delivery (REQ-FD-02):** every alert arrived over strong, moderate and weak links once the Pi acknowledged messages and the watch resent them. Broker outages of 10-20 s push delivery to 28-61 s. Worn, with model v3, 34 of 34 alerts arrived and 31 within 25 s; the three late ones (30-50 s) were held up on the watch before sending, on a busy home network and at the weakest signal reached (about -79 dBm). Details in `data/sessions/link/README.md`. With the default 50 ms Bluetooth interval the waist board's reply took 185-485 ms (4 of 20 within the 200 ms sub-budget); with a 15 ms interval it took 67-155 ms (20 of 20), and 63-248 ms (19 of 20) after rebuilding with Arduino_GFX 1.6.5. Details in `data/sessions/ble/README.md`.
 - **Post-fall check (REQ-FD-06):** on a dropped watch, 5 of 5 still trials escalated after 60 s and 5 of 5 recovery trials did not. Worn, 15 of 15 still trials escalated and 13 of 13 recovery trials did not; breathing did not reset the stillness timer. Details in `data/sessions/postfall/README.md`.
 
 ## Reproducing
 
-Requires Python 3 (`requirements.txt`) and gcc for the parity checks. Run everything from the repository root.
-
-- Models: `src/fall_model/README.md`.
-- Firmware (Arduino IDE, board package esp32 by Espressif 3.3.11): `src/FallDetector_trials/README.md` (watch) and `src/WaistBoard/README.md` (waist board).
+- Firmware (watch and waist board): `SETUP_FIRMWARE.md`.
+- Analysis tools (models and session scoring): `SETUP_ANALYSIS.md`.
 - Alert path (broker, watch, Pi): `src/dashboard/README.md`.
-- Scoring the watch logs: `python src/session_analysis/clean_sessions.py`, then `python src/session_analysis/analyze_session.py`.
 
 ## Status
 
