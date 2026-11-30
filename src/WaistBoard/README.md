@@ -16,7 +16,7 @@ BMP280 on a breadboard.
 | GPIO 22 | SCL | SCL |
 | 3V3 | | CSB |
 
-Build and flash steps: `SETUP_FIRMWARE.md` at the repository root. Check the wiring first with `src/waist_sensor_test`.
+Build and flash steps: `setup/firmware-build-and-flash-instructions.md`. Check the wiring first with `src/waist_sensor_test`.
 
 ## Use
 

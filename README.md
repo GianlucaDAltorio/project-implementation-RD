@@ -41,8 +41,8 @@ The false-alarm rate is above the under-10% target in every round. The round 3 m
 
 ## Reproducing
 
-- Firmware (watch and waist board): `SETUP_FIRMWARE.md`.
-- Analysis tools (models and session scoring): `SETUP_ANALYSIS.md`.
+- Firmware (watch and waist board): `setup/firmware-build-and-flash-instructions.md`.
+- Analysis tools (models and session scoring): `setup/analysis-tools-setup-instructions.md`.
 - Alert path (broker, watch, Pi): `src/dashboard/README.md`.
 
 ## Status
