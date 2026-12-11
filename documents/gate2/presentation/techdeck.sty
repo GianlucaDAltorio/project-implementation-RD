@@ -1,0 +1,373 @@
+%% =====================================================================
+%%  techdeck.sty -- Vanier College | Computer Engineering Technology
+%%  Dark-navy / teal presentation theme for Beamer (16:9)
+%%  Compile with XeLaTeX or LuaLaTeX, twice (absolute positioning).
+%% =====================================================================
+%%
+%%  DESIGN LANGUAGE
+%%  ---------------------------------------------------------------------
+%%  Grid      Page 16 x 9 cm. Margins 1.1 cm left/right.
+%%            Kicker line y = 8.25, title top y = 7.70,
+%%            content zone y = 6.6 ... 1.2, footer baseline y = 0.55.
+%%            Split layouts start the second column at x = 8.6.
+%%  Colour    Navy  = background      Panel = surfaces, placeholders
+%%            Teal  = the ONLY accent: titles, numbers, rules, icons
+%%            White = primary text    Muted = body copy
+%%            Line  = hairlines, axes, dividers
+%%  Type      Display 26 bold teal   (title, divider, closing)
+%%            H1      18 bold teal   (slide titles)
+%%            H2      9.5 medium white (sub-heads, labels)
+%%            Body    7.5 light muted
+%%            Kicker  5.8 bold teal, letter-spaced caps, with accent bar
+%%            Caption 5.5 light muted
+%%  Strokes   Hairline 0.4 pt (Line)  -  Accent 1 pt (Teal)
+%%  Shapes    Images: 0.2 cm radius (0 when full-bleed). People: circles.
+%%            Icons sit in circular badges with a teal ring.
+%%  Motifs    1. Blurred glass blobs: atmosphere only, never behind text,
+%%               bleed off an edge. One hero (medium blur) + at most two
+%%               satellites (strong blur = further away).
+%%            2. Dot wave: transitions only (dividers, closing).
+%%            3. Kicker + accent bar above every slide title.
+%% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{techdeck}[2026/12/04 Vanier CET technology deck theme]
+
+\RequirePackage{fontspec}
+\RequirePackage{tikz}
+\RequirePackage{tikzfill}
+\usetikzlibrary{calc,fill.image}
+
+%% ---------------------------------------------------------------------
+%%  1. Colour roles
+%% ---------------------------------------------------------------------
+\definecolor{tdBg}{HTML}{061A2C}
+\definecolor{tdPanel}{HTML}{0D2A40}
+\definecolor{tdTeal}{HTML}{2CC6D3}
+\definecolor{tdText}{HTML}{FFFFFF}
+\definecolor{tdMuted}{HTML}{A7B8C6}
+\definecolor{tdLine}{HTML}{2E4A60}
+\definecolor{tdBlobMid}{HTML}{14AFC4}
+\definecolor{tdBlobBase}{HTML}{0A6E86}
+
+%% ---------------------------------------------------------------------
+%%  2. Type
+%% ---------------------------------------------------------------------
+\IfFontExistsTF{Poppins}{%
+  \setsansfont{Poppins}
+  \newfontfamily\tdlight{Poppins Light}
+  \newfontfamily\tdmedium{Poppins Medium}
+}{%
+  \setsansfont{TeX Gyre Heros}
+  \newfontfamily\tdlight{TeX Gyre Heros}
+  \newfontfamily\tdmedium{TeX Gyre Heros}
+}
+\newcommand{\tdspaced}{\addfontfeatures{LetterSpace=14}}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+
+\tikzset{
+  td text/.style={anchor=north west,inner sep=0,align=left,text width=#1},
+  td display/.style={td text=#1,text=tdTeal,font=\fontsize{26}{30}\selectfont\bfseries},
+  td display/.default=9cm,
+  td h1/.style={td text=#1,text=tdTeal,font=\fontsize{18}{22}\selectfont\bfseries},
+  td h1/.default=13.8cm,
+  td h2/.style={td text=#1,text=tdText,font=\fontsize{9.5}{12}\selectfont\tdmedium},
+  td h2/.default=6cm,
+  td body/.style={td text=#1,text=tdMuted,font=\fontsize{7.5}{11.5}\selectfont\tdlight},
+  td body/.default=6cm,
+  td caption/.style={td text=#1,text=tdMuted,font=\fontsize{5.5}{7.5}\selectfont\tdlight},
+  td caption/.default=6cm,
+  td kicker/.style={inner sep=0,text=tdTeal,font=\fontsize{5.8}{7}\selectfont\bfseries\tdspaced},
+  td hairline/.style={draw=tdLine,line width=0.4pt},
+  td accent/.style={draw=tdTeal,line width=1pt},
+}
+
+%% ---------------------------------------------------------------------
+%%  3. Grid constants (cm)
+%% ---------------------------------------------------------------------
+\newcommand{\tdL}{1.1}      % left margin
+\newcommand{\tdR}{14.9}     % right margin
+\newcommand{\tdC}{8.6}      % second-column start
+\newcommand{\tdKick}{8.25}  % kicker line
+\newcommand{\tdTop}{7.7}    % title top
+\newcommand{\tdFoot}{0.55}  % footer baseline
+
+%% ---------------------------------------------------------------------
+%%  4. Identity: Vanier College | Computer Engineering Technology
+%% ---------------------------------------------------------------------
+\newcommand{\tdprogram}{Computer Engineering Technology}
+\newcommand{\tdprogramtwoline}{Computer Engineering\\Technology}
+\newcommand{\tdlogofile}{images/vanier-logo-white.png}
+
+% Full lockup (title + closing):  logo | program name
+\newcommand{\tdlockup}[1][0.55cm]{%
+  \begin{tikzpicture}[baseline=(l.south)]
+    \node[inner sep=0,anchor=south west] (l) at (0,0)
+      {\IfFileExists{\tdlogofile}{\includegraphics[height=#1]{\tdlogofile}}%
+        {\color{tdText}\bfseries VANIER}};
+    \draw[draw=tdText!45,line width=0.4pt]
+      ([xshift=0.28cm]l.south east) -- ([xshift=0.28cm]l.north east);
+    \node[inner sep=0,anchor=west,align=left,text=tdText,
+          font=\fontsize{6.5}{8}\selectfont\tdmedium]
+      at ([xshift=0.52cm]l.east) {\tdprogramtwoline};
+  \end{tikzpicture}}
+
+% Compact lockup (footer)
+\newcommand{\tdlockupsmall}{%
+  \begin{tikzpicture}[baseline=(l.south)]
+    \node[inner sep=0,anchor=south west] (l) at (0,0)
+      {\IfFileExists{\tdlogofile}{\includegraphics[height=0.2cm]{\tdlogofile}}%
+        {\color{tdText}\bfseries\tiny VANIER}};
+    \draw[draw=tdText!35,line width=0.3pt]
+      ([xshift=0.16cm]l.south east) -- ([xshift=0.16cm]l.north east);
+    \node[inner sep=0,anchor=west,text=tdMuted,font=\fontsize{5}{6}\selectfont\tdlight]
+      at ([xshift=0.3cm]l.east) {\tdprogram};
+  \end{tikzpicture}}
+
+%% ---------------------------------------------------------------------
+%%  5. Canvas + chrome
+%% ---------------------------------------------------------------------
+\newenvironment{canvas}{%
+  \begin{tikzpicture}[remember picture,overlay,x=1cm,y=1cm]
+  \begin{scope}[shift={(current page.south west)}]}{%
+  \end{scope}\end{tikzpicture}}
+
+\newcommand{\tdtwodigit}[1]{\ifnum#1<10 0\fi\number#1}
+\newcommand{\tdsectionno}{\tdtwodigit{\value{section}}}
+
+% Kicker: accent bar + spaced caps.  \tdkicker{text}  (inside canvas)
+\newcommand{\tdkickerat}[3]{%   x, y, text
+  \draw[td accent] (#1,#2) -- ++(0.45,0);
+  \node[td kicker,anchor=west] at (#1+0.62,#2) {#3};}
+\newcommand{\tdkicker}[2][\tdL]{\tdkickerat{#1}{\tdKick}{#2}}
+% Default kicker = current section, e.g. "02  EDGE PROCESSING"
+\newcommand{\tdsectionkicker}{%
+  \ifnum\value{section}>0 \tdsectionno\hspace{0.8em}\MakeUppercase{\insertsectionhead}\fi}
+
+% Standard slide header: kicker + H1 title on the grid
+\newcommand{\tdheader}[2][\tdsectionkicker]{%
+  \tdkicker{#1}
+  \node[td h1] at (\tdL,\tdTop) {#2};}
+
+% Footer drawn on every non-plain frame
+\setbeamertemplate{footline}{%
+  \begin{tikzpicture}[remember picture,overlay,x=1cm,y=1cm]
+  \begin{scope}[shift={(current page.south west)}]
+    \node[anchor=south west,inner sep=0] at (\tdL,\tdFoot-0.05) {\tdlockupsmall};
+    \node[anchor=south east,inner sep=0,font=\fontsize{5.5}{6}\selectfont]
+      at (\tdR,\tdFoot-0.05)
+      {\textcolor{tdText}{\bfseries\tdtwodigit{\insertframenumber}}%
+       \textcolor{tdMuted}{\tdlight\ \,/\ \tdtwodigit{\inserttotalframenumber}}};
+  \end{scope}\end{tikzpicture}}
+
+%% ---------------------------------------------------------------------
+%%  6. Beamer defaults for ordinary frames (same grid and chrome)
+%% ---------------------------------------------------------------------
+\usefonttheme[onlymath]{serif}   % textbook (Computer Modern) maths
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=tdBg}
+\setbeamercolor{normal text}{fg=tdText,bg=tdBg}
+\setbeamercolor{structure}{fg=tdTeal}
+\setbeamersize{text margin left=1.1cm,text margin right=1.1cm}
+\setbeamertemplate{frametitle}{%
+  \begin{tikzpicture}[remember picture,overlay,x=1cm,y=1cm]
+  \begin{scope}[shift={(current page.south west)}]
+    \tdheader{\insertframetitle}
+  \end{scope}\end{tikzpicture}\vspace*{1.75cm}}
+\setbeamertemplate{itemize item}{\raisebox{0.25ex}{\tikz\fill[tdTeal] (0,0) circle (0.45ex);}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.25ex}{\tikz\draw[tdTeal,line width=0.6pt] (0,0) circle (0.4ex);}}
+\setbeamertemplate{enumerate item}{\textcolor{tdTeal}{\bfseries\tdtwodigit{\value{enumi}}}}
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{8.5}{12}}
+\setbeamerfont{itemize/enumerate subbody}{size=\fontsize{7.5}{11}}
+\setbeamercolor{itemize/enumerate subbody}{fg=tdMuted}
+\setlength{\leftmargini}{1.4em}
+
+%% ---------------------------------------------------------------------
+%%  7. Blurred glass blobs (pre-rendered PNGs, see scripts/render_blobs.py)
+%%     \tdblob[node opts]{x}{y}{scale}{round|wave|drop}[sharp|soft|medium|strong]
+%%     \tdsphere[node opts]{x}{y}{radius}[blur]
+%% ---------------------------------------------------------------------
+\newcommand{\tdblurdefault}{medium}
+\newcommand{\tdblobextent}[3]{%
+  \expandafter\def\csname td@bx@#1\endcsname{#2}%
+  \expandafter\def\csname td@by@#1\endcsname{#3}}
+\InputIfFileExists{graphics/blobdata.tex}{}{%
+  \PackageWarning{techdeck}{graphics/blobdata.tex not found; run scripts/render_blobs.py}}
+
+\NewDocumentCommand{\tdblob}{O{} m m m m O{\tdblurdefault}}{%
+  \pgfmathsetmacro\td@w{2*\csname td@bx@#5\endcsname*#4}%
+  \node[inner sep=0,anchor=center,#1] at (#2,#3)
+    {\includegraphics[width=\td@w cm]{graphics/blob-#5-#6.png}};}
+\NewDocumentCommand{\tdsphere}{O{} m m m O{strong}}{\tdblob[#1]{#2}{#3}{#4}{sphere}[#5]}
+
+%% ---------------------------------------------------------------------
+%%  8. Dot wave (transition slides only)
+%% ---------------------------------------------------------------------
+\newsavebox\tdwavebox
+\AtBeginDocument{%
+  \sbox\tdwavebox{%
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \foreach \j in {0,...,22}{%
+      \pgfmathsetmacro\d{\j/22}%
+      \foreach \i in {0,...,100}{%
+        \pgfmathsetmacro\x{\i*0.165 + \j*0.035}%
+        \pgfmathsetmacro\y{0.55*sin(\x*26+\j*9) + 0.28*sin(\x*57-\j*15) + \j*0.06}%
+        \pgfmathsetmacro\r{0.006 + 0.013*\d}%
+        \pgfmathsetmacro\o{(0.12 + 0.88*\d)*pow(sin(\i*1.8),0.8)}%
+        \fill[tdTeal,opacity=\o] (\x,\y) circle (\r);
+      }}
+  \end{tikzpicture}}}
+\newcommand{\tdwave}[4][]{%
+  \node[anchor=south west,inner sep=0,#1] at (#2,#3)
+    {\resizebox{#4}{!}{\usebox\tdwavebox}};}
+\newcommand{\tdwaveflip}[4][]{%
+  \node[anchor=north west,inner sep=0,#1] at (#2,#3)
+    {\resizebox{#4}{!}{\scalebox{1}[-1]{\usebox\tdwavebox}}};}
+
+%% ---------------------------------------------------------------------
+%%  9. Data marker:  \tdglow{x}{y}{size}{label}{value}
+%% ---------------------------------------------------------------------
+\newcommand{\tdglow}[5]{%
+  \foreach \k in {1,...,12}{%
+    \fill[tdTeal,opacity=0.03,rounded corners=#3*0.25cm]
+      ($(#1,#2)-(#3/2+\k*0.06,#3/2+\k*0.06)$) rectangle
+      ($(#1,#2)+(#3/2+\k*0.06,#3/2+\k*0.06)$);}
+  \shade[inner color=tdBlobMid,outer color=tdBlobBase,rounded corners=#3*0.2cm]
+    ($(#1,#2)-(#3/2,#3/2)$) rectangle ($(#1,#2)+(#3/2,#3/2)$);
+  \pgfmathsetmacro\td@fsa{max(4.5,#3*4)}\pgfmathsetmacro\td@fsb{#3*12}%
+  \node[align=center,text=tdText,inner sep=0] at (#1,#2)
+    {{\fontsize{\td@fsa}{\td@fsa}\selectfont\tdmedium #4}\\[0.15em]
+     {\fontsize{\td@fsb}{\td@fsb}\selectfont\bfseries #5}};}
+
+%% ---------------------------------------------------------------------
+%% 10. Image frames (file found -> cropped photo, else placeholder)
+%%     \tdimage[radius cm]{x}{y}{w}{h}{file}     (x,y) = bottom-left
+%%     \tdphoto{cx}{cy}{r}{file}                 circular portrait
+%%     \tdimageinline{w}{h}{file}                for ordinary frames
+%% ---------------------------------------------------------------------
+\newcommand{\td@placeholdericon}[2]{%
+  \begin{scope}[shift={(#1)},scale=#2]
+    \draw[tdTeal!70,line width=0.8pt,rounded corners=1pt] (-0.5,-0.36) rectangle (0.5,0.36);
+    \fill[tdTeal!70] (-0.42,-0.28) -- (-0.12,0.06) -- (0.06,-0.12) -- (0.2,0.0) -- (0.42,-0.28) -- cycle;
+    \fill[tdTeal!70] (0.22,0.18) circle (0.08);
+  \end{scope}}
+
+\newcommand{\tdimage}[6][0.2]{%
+  \IfFileExists{#6}{%
+    \path[fill overzoom image={#6},rounded corners=#1cm] (#2,#3) rectangle ++(#4,#5);
+  }{%
+    \fill[tdPanel,rounded corners=#1cm] (#2,#3) rectangle ++(#4,#5);
+    \draw[tdTeal!40,dashed,line width=0.4pt,rounded corners=#1cm]
+      ($(#2,#3)+(0.12,0.12)$) rectangle ($(#2,#3)+(#4,#5)-(0.12,0.12)$);
+    \td@placeholdericon{$(#2,#3)+(#4/2,#5/2+0.25)$}{0.9}
+    \node[text=tdMuted,font=\fontsize{5}{6.5}\selectfont,align=center]
+      at ($(#2,#3)+(#4/2,#5/2-0.45)$) {\bfseries\tdspaced IMAGE\\\tdlight\detokenize{#6}};
+  }}
+
+\newcommand{\tdphoto}[4]{%
+  \IfFileExists{#4}{%
+    \path[fill overzoom image={#4}] (#1,#2) circle (#3);
+  }{%
+    \fill[tdPanel] (#1,#2) circle (#3);
+    \begin{scope}
+      \clip (#1,#2) circle (#3);
+      \fill[tdTeal!35] ($(#1,#2)+(0,0.22*#3)$) circle (0.32*#3);
+      \fill[tdTeal!35] ($(#1,#2)+(0,-1.05*#3)$) ellipse (0.62*#3 and 0.7*#3);
+    \end{scope}
+  }
+  \draw[td accent] (#1,#2) circle (#3+0.08);}
+
+\newcommand{\tdimageinline}[3]{\tikz[x=1cm,y=1cm,baseline=0]{\tdimage{0}{0}{#1}{#2}{#3}}}
+
+%% ---------------------------------------------------------------------
+%% 11. Icons in circular badges:  \tdbadge{cx}{cy}{\tdiconX}
+%% ---------------------------------------------------------------------
+\tikzset{td icon/.style={draw=tdTeal,line width=0.9pt,line join=round,line cap=round}}
+\newcommand{\tdbadge}[3]{%
+  \fill[tdPanel] (#1,#2) circle (0.78);
+  \draw[td accent] (#1,#2) circle (0.78);
+  \begin{scope}[shift={(#1,#2)},scale=0.72]#3\end{scope}}
+
+\newcommand{\tdiconanalytics}{%
+  \draw[td icon,rounded corners=1.5pt] (-0.55,-0.22) rectangle (0.55,0.48);
+  \draw[td icon] (0,-0.22) -- (0,-0.42) (-0.25,-0.45) -- (0.25,-0.45);
+  \fill[tdTeal] (-0.38,-0.1) rectangle ++(0.14,0.2) (-0.15,-0.1) rectangle ++(0.14,0.36)
+                (0.08,-0.1) rectangle ++(0.14,0.27) (0.31,-0.1) rectangle ++(0.14,0.44);}
+\newcommand{\tdiconnetwork}{%
+  \draw[td icon,rounded corners=1pt] (-0.2,0.22) rectangle (0.2,0.48);
+  \draw[td icon] (0,0.22) -- (0,0.06) (-0.45,0.06) -- (0.45,0.06)
+                 (-0.45,0.06) -- (-0.45,-0.12) (0,0.06) -- (0,-0.12) (0.45,0.06) -- (0.45,-0.12);
+  \foreach \u in {-0.45,0,0.45}{\draw[td icon,rounded corners=1pt] (\u-0.17,-0.12) rectangle (\u+0.17,-0.38);}}
+\newcommand{\td@gear}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \foreach \a in {0,45,...,315}{\fill[tdTeal,rotate=\a] (-0.3*#3,#3*0.9) rectangle (0.3*#3,#3*1.28);}
+    \fill[tdTeal] (0,0) circle (#3);
+    \fill[tdPanel] (0,0) circle (#3*0.45);
+  \end{scope}}
+\newcommand{\tdicongears}{\td@gear{-0.16}{0.08}{0.3}\td@gear{0.34}{-0.22}{0.18}}
+\newcommand{\tdiconchip}{%
+  \draw[td icon,rounded corners=1.5pt] (-0.3,-0.3) rectangle (0.3,0.3);
+  \draw[td icon] (-0.12,-0.12) rectangle (0.12,0.12);
+  \foreach \p in {-0.15,0,0.15}{\draw[td icon] (\p,0.3) -- (\p,0.45) (\p,-0.3) -- (\p,-0.45)
+                                              (0.3,\p) -- (0.45,\p) (-0.3,\p) -- (-0.45,\p);}}
+
+%% ---------------------------------------------------------------------
+%% 11b. Presentation metadata  (set in the deck preamble with \renewcommand)
+%% ---------------------------------------------------------------------
+\newcommand{\tdcourse}{Course name}
+\newcommand{\tdcoursecode}{000-000-VA}
+\newcommand{\tdterm}{Term}
+\newcommand{\tdinstructor}{Instructor name}
+\newcommand{\tdpresenters}{Presenter names}
+
+%% ---------------------------------------------------------------------
+%% 11c. Team member card (team slide)
+%%     \tdmember{cx}{photo top y}{photo file}{Name}{email}{bio}
+%%     Photo r = 0.8 cm; text column 3.2 cm wide, centred on cx.
+%% ---------------------------------------------------------------------
+\newcommand{\tdmember}[6]{%
+  \tdphoto{#1}{#2-0.8}{0.8}{#3}
+  \node[td h2=3.3cm,anchor=north,align=center] at (#1,#2-1.85) {#4};
+  \node[td caption=3.3cm,anchor=north,align=center,text=tdTeal] at (#1,#2-2.3) {#5};
+  \node[td body=3.2cm,anchor=north,align=center,font=\fontsize{6.5}{9.5}\selectfont\tdlight]
+    at (#1,#2-2.7) {#6};}
+
+%% ---------------------------------------------------------------------
+%% 12. Code listings (use in [fragile] frames):  \begin{lstlisting}[style=tdcode]
+%% ---------------------------------------------------------------------
+\RequirePackage{listings}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=0.9]}{}
+\lstdefinestyle{tdcode}{
+  language=C++,
+  basicstyle=\fontsize{6.4}{8.6}\selectfont\ttfamily\color{tdText},
+  keywordstyle=\color{tdTeal}\bfseries,
+  commentstyle=\color{tdMuted},
+  stringstyle=\color{tdTeal!70},
+  numbers=left, numberstyle=\fontsize{5}{8.6}\selectfont\ttfamily\color{tdMuted!60},
+  numbersep=8pt,
+  backgroundcolor=\color{tdPanel},
+  frame=single, rulecolor=\color{tdPanel}, framesep=6pt,
+  xleftmargin=18pt, framexleftmargin=16pt,
+  showstringspaces=false, columns=fullflexible, keepspaces=true,
+  aboveskip=0pt, belowskip=0pt,
+  morekeywords={uint8_t,uint16_t,int32_t,float,const}}
+
+% Section divider frame:  \tdsection{Title}   (also starts the \section)
+\newcommand{\tdsection}[1]{%
+  \section{#1}
+  \begin{frame}[plain]
+  \begin{canvas}
+    \tdwave{-0.4}{-0.6}{16.8cm}
+    \draw[td accent] (7.55,6.55) -- (8.45,6.55);
+    \node[td kicker] at (8,6.2) {SECTION \tdsectionno};
+    \node[align=center,text=tdTeal,font=\fontsize{26}{30}\selectfont\bfseries,anchor=north]
+      at (8,5.75) {#1};
+  \end{canvas}
+  \end{frame}}
+
+% Plain figure (plots, diagrams): \tdfigure{x}{y}{width cm}{file}  (x,y) = top-left
+\newcommand{\tdfigure}[4]{%
+  \IfFileExists{#4}{%
+    \node[anchor=north west,inner sep=0] at (#1,#2) {\includegraphics[width=#3cm]{#4}};}{%
+    \tdimage{#1}{#2-0.7*#3}{#3}{0.7*#3}{#4}}}
+
+\endinput

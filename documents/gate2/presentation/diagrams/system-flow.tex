@@ -1,0 +1,35 @@
+%% Standalone diagram in the techdeck palette -> PDF (for the deck) + SVG.
+%% Build:  bash <skill>/scripts/make_diagram.sh diagrams/<name>.tex
+%% Background is transparent; the deck supplies the navy.
+%% Set the size to the slot it fills (e.g. 6.6 x 4.6 cm) so text stays 7 pt.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\IfFontExistsTF{Poppins}{\setmainfont{Poppins}\newfontfamily\tdmedium{Poppins Medium}}
+  {\setmainfont{TeX Gyre Heros}\newfontfamily\tdmedium{TeX Gyre Heros}}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{tdBg}{HTML}{061A2C}   \definecolor{tdPanel}{HTML}{0D2A40}
+\definecolor{tdTeal}{HTML}{2CC6D3} \definecolor{tdText}{HTML}{FFFFFF}
+\definecolor{tdMuted}{HTML}{A7B8C6}\definecolor{tdLine}{HTML}{2E4A60}
+\tikzset{
+  font=\fontsize{7}{9}\selectfont,
+  block/.style={draw=tdTeal,line width=0.8pt,fill=tdPanel,rounded corners=2pt,
+                text=tdText,align=center,minimum height=0.9cm,minimum width=2.2cm,inner sep=4pt},
+  quiet/.style={block,draw=tdLine},
+  flow/.style={-{Stealth[length=4pt]},draw=tdTeal,line width=0.8pt},
+  link/.style={draw=tdLine,line width=0.5pt},
+  note/.style={text=tdMuted,font=\fontsize{6}{7.5}\selectfont,align=center},
+}
+\begin{document}
+\begin{tikzpicture}
+  \node[block,text width=2.75cm] (w) {Watch\\{\color{tdMuted}wrist motion}};
+  \node[block,text width=2.75cm,right=1.5cm of w] (b) {Waist board\\{\color{tdMuted}motion + air pressure}};
+  \node[block,text width=2.75cm,below=0.75cm of w] (m) {One model, both devices\\{\color{tdMuted}+ waist veto}};
+  \node[block,text width=2.75cm,below=0.75cm of m] (c) {15\,s cancel window\\{\color{tdMuted}wearer can stop it}};
+  \node[block,text width=2.75cm] (d) at (c -| b) {Caregiver dashboard\\{\color{tdMuted}Raspberry Pi}};
+  \draw[flow] (w) -- (m);
+  \draw[flow] (b.south) |- node[note,pos=0.25,right]{Bluetooth} (m.east);
+  \draw[flow] (m) -- node[note,left]{fall?} (c);
+  \draw[flow] (c) -- node[note,above]{Wi-Fi alert} (d);
+  \node[note,anchor=north west] at ([yshift=-0.15cm]c.south west) {Model and veto run on the watch};
+\end{tikzpicture}
+\end{document}

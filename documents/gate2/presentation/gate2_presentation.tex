@@ -1,0 +1,122 @@
+%% =====================================================================
+%%  Vanier College | Computer Engineering Technology
+%%  Project I Gate 2 talk: fall detection with a watch and a waist board
+%%  Compile:  xelatex deck.tex   (twice)       Overleaf: compiler = XeLaTeX
+%% =====================================================================
+\documentclass[aspectratio=169,10pt,t]{beamer}
+\usepackage{techdeck}
+
+% ---- metadata --------------------------------------------------------
+\renewcommand{\tdcourse}{Project I \textendash\ Proposal, Planning \& Prototyping}
+\renewcommand{\tdcoursecode}{247-519-VA}
+\renewcommand{\tdterm}{Fall 2026}
+\renewcommand{\tdinstructor}{John F. N. Salik}
+\renewcommand{\tdpresenters}{Gianluca D'Altorio}
+
+\begin{document}
+
+%% ================================================================ 1 TITLE
+\begin{frame}[plain]
+\begin{canvas}
+  \node[anchor=south west,inner sep=0] at (\tdL,7.75) {\tdlockup};
+  \tdkickerat{\tdL}{6.35}{\MakeUppercase{\tdcoursecode\hspace{0.8em}\textperiodcentered\hspace{0.8em}Gate 2}}
+  \node[td display=12.5cm] (title) at (\tdL,6.0) {Fall Monitoring System for Elderly Care};
+  \node[td h2=12.5cm] at ([yshift=-0.3cm]title.south west) {Proof-of-Concept Results and Gate 2 Recommendation};
+  \node[td body=11.5cm] at (\tdL,2.3) {Focus on AI, IoT and embedded systems. Designed, built and tested the wrist-and-waist fall-detection prototype, firmware and classifier.};
+  \draw[td hairline] (\tdL,1.28) -- (7.6,1.28);
+  \node[td body=13.5cm,anchor=south west] at (\tdL,0.75)
+    {\tdpresenters\hspace{0.6em}\textperiodcentered\hspace{0.6em}6291065@edu.vaniercollege.qc.ca\hspace{0.6em}\textperiodcentered\hspace{0.6em}Presented to \tdinstructor\hspace{0.6em}\textperiodcentered\hspace{0.6em}\tdterm};
+\end{canvas}
+\end{frame}
+
+%% ================================================================ 2 AGENDA
+\begin{frame}
+\begin{canvas}
+  \tdheader[AGENDA]{Four parts}
+  \foreach \n/\t/\d [count=\k from 0] in {
+      01/Problem and question/{What counts as a pass},
+      02/Prototype and method/{What I built and how I tested it},
+      03/Results/{Each number against its limit},
+      04/Decision/{The Gate 2 outcome and its conditions}}{%
+    \pgfmathsetmacro\yy{6.3-\k*1.18}
+    \node[text=tdTeal,font=\fontsize{16}{16}\selectfont\bfseries,anchor=north west,inner sep=0]
+      at (\tdL,\yy) {\n};
+    \node[td h2=6.8cm] at (2.6,\yy) {\t};
+    \node[td body=6.8cm] at (2.6,\yy-0.42) {\d};
+    \draw[td hairline] (\tdL,\yy-0.95) -- (10.2,\yy-0.95);
+  }
+\end{canvas}
+\end{frame}
+
+%% ================================================================ 3 PROBLEM AND QUESTION (three badges)
+\section{Problem and question}
+\begin{frame}
+\begin{canvas}
+  \tdheader{Three numbers decide pass or fail}
+  \node[td body=13.6cm] at (\tdL,6.1) {\textcolor{tdText}{PoC question:} On a wearable device, does combining multiple independent acceleration, angular rotation, and pressure signals reliably distinguish real falls from ordinary movement, and does it deliver a notification in time, even over a poor connection?};
+  \foreach \cx/\val/\ttl/\txt in {
+      3.4/{$\leq$\,5\%}/Falls missed/{At most 1 in 20 real falls (REQ-FD-03)},
+      8.0/{$<$\,10\%}/False alarms/{Under 1 in 10 everyday movements (REQ-FD-04)},
+      12.6/{25\,s}/Alert time/{Every alert, on strong and weak Wi-Fi (REQ-FD-02)}}{%
+    \tdbadge{\cx}{3.95}{\node[text=tdTeal,font=\fontsize{13}{13}\selectfont\bfseries] at (0,0) {\val};}
+    \node[td h2=3.8cm,anchor=north,align=center] at (\cx,2.95) {\ttl};
+    \node[td body=3.6cm,anchor=north,align=center] at (\cx,2.5) {\txt};
+  }
+  \draw[td hairline] (4.4,3.95) -- (7.0,3.95) (9.0,3.95) -- (11.6,3.95);
+\end{canvas}
+\end{frame}
+
+%% ================================================================ 4 PROTOTYPE AND METHOD (text + figure)
+\section{Prototype and method}
+\begin{frame}
+\begin{canvas}
+  \tdheader{The watch and the waist board\\decide together before an alert goes out}
+  \node[td body=6.4cm] at (\tdL,5.75) {Both devices measure motion, and one model on the watch looks at both. If the waist stayed upright (tilt under 30$^\circ$, peak under 1.5\,g), it is not a fall.};
+  \node[td h2=6.4cm] at (\tdL,3.85) {How it was tested};
+  \node[td body=6.4cm] at (\tdL,3.35) {Model trained on the public FallAllD dataset [1]. On a crash mat: 20 falls, 20 everyday movements, and 34 alerts on strong and weak Wi-Fi.};
+  \tdfigure{\tdC-0.1}{5.85}{6.0}{figures/system-flow.pdf}
+  \node[td caption=6.2cm] at (\tdC,1.75) {Detection runs on the watch. Alerts travel over Wi-Fi (MQTT) to a Raspberry Pi dashboard.};
+\end{canvas}
+\end{frame}
+
+%% ================================================================ 5 RESULTS (figure + key numbers)
+\section{Results}
+\begin{frame}
+\begin{canvas}
+  \tdheader{Every fall was caught, but false alarms\\and late alerts missed their limits}
+  \tdfigure{\tdL-0.15}{5.85}{6.2}{figures/results-vs-thresholds.pdf}
+  \node[td body=5.8cm] at (\tdC+0.4,5.85) {Bars are measured rates. Dashed lines are the limits, fixed before testing.};
+  \foreach \lab/\val [count=\k from 0] in {{Falls detected}/{20 of 20},{False alarms}/{5 of 20},{Alerts within 25\,s}/{31 of 34}}{%
+    \pgfmathsetmacro\yy{4.95-\k*0.72}
+    \node[td body=3.6cm] at (\tdC+0.4,\yy) {\lab};
+    \node[td h2=2.4cm,anchor=north east,align=right] at (\tdR,\yy+0.02) {\val};
+    \draw[td hairline] (\tdC+0.4,\yy-0.45) -- (\tdR,\yy-0.45);
+  }
+  \node[td body=5.8cm] at (\tdC+0.4,2.55) {Most false alarms were hard sits. The 3 late alerts (30\textendash 50\,s) were held up on the watch before sending.};
+\end{canvas}
+\end{frame}
+
+%% ================================================================ 6 DECISION (key takeaways)
+\section{Decision}
+\begin{frame}{Conditional pass, with two conditions}
+  \begin{itemize}
+    \item{} \textcolor{tdText}{Detection works:} 20 of 20 falls caught, against a limit of at most 5\% missed.
+    \item{} \textcolor{tdText}{C1 False alarms (25\%, limit $<$\,10\%):} add a posture feature from after the impact, check FallAllD misses stay $\leq$\,5\%. Pass if at most 1 of 20 new non-falls alarms.
+    \item{} \textcolor{tdText}{C2 Late alerts (3 of 34):} log Wi-Fi and broker reconnections, rerun 10 strong- and 10 weak-link trials. Pass if every alert arrives within 25\,s.
+    \item{} \textcolor{tdText}{Outcome: integrate with conditions,} both closed by Week 3 of the next project course. Limit: one wearer, scripted falls on a mat.
+  \end{itemize}
+  \vspace{14pt}
+  {\color{tdTeal}\fontsize{10}{13}\selectfont\bfseries Detection works, false alarms and alert delivery need two fixes before integration.\par}
+\end{frame}
+
+%% ================================================================ 7 REFERENCES (match the paper's list)
+\section{References}
+\begin{frame}{References}
+  \fontsize{7}{10}\selectfont\color{tdMuted}
+  \par\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textcolor{tdTeal}{[1]}}M. Saleh, M. Abbas, and R. B. Le Jeann\`es, ``FallAllD: An open dataset of human falls and activities of daily living for classical and deep learning applications,'' \emph{IEEE Sensors J.}, vol.~21, no.~2, pp.~1849\textendash 1858, 2021.\par\medskip
+  \par\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textcolor{tdTeal}{[2]}}G. D'Altorio, ``Fall detection and caregiver alert: Project proposal,'' Vanier College, 247-519-VA, Oct. 2026.\par\medskip
+  \par\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textcolor{tdTeal}{[3]}}G. D'Altorio, ``Stage 1 concept and feasibility report (Gate 1),'' Vanier College, 247-519-VA, 2026.\par\medskip
+  \par\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textcolor{tdTeal}{[4]}}Anthropic, \emph{Claude} (large language model), used for firmware, analysis scripts and initial drafting; outputs checked against test logs, Dec. 2026.\par\medskip
+\end{frame}
+
+\end{document}
