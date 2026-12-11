@@ -1,0 +1,42 @@
+%% Standalone diagram in the techdeck palette -> PDF (for the deck) + SVG.
+%% Build:  bash <skill>/scripts/make_diagram.sh diagrams/<name>.tex
+%% Background is transparent; the deck supplies the navy.
+%% Set the size to the slot it fills (e.g. 6.6 x 4.6 cm) so text stays 7 pt.
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{fontspec}
+\IfFontExistsTF{Poppins}{\setmainfont{Poppins}\newfontfamily\tdmedium{Poppins Medium}}
+  {\setmainfont{TeX Gyre Heros}\newfontfamily\tdmedium{TeX Gyre Heros}}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.geometric}
+\definecolor{tdBg}{HTML}{061A2C}   \definecolor{tdPanel}{HTML}{0D2A40}
+\definecolor{tdTeal}{HTML}{2CC6D3} \definecolor{tdText}{HTML}{FFFFFF}
+\definecolor{tdMuted}{HTML}{A7B8C6}\definecolor{tdLine}{HTML}{2E4A60}
+\tikzset{
+  font=\fontsize{7}{9}\selectfont,
+  block/.style={draw=tdTeal,line width=0.8pt,fill=tdPanel,rounded corners=2pt,
+                text=tdText,align=center,minimum height=0.9cm,minimum width=2.2cm,inner sep=4pt},
+  quiet/.style={block,draw=tdLine},
+  flow/.style={-{Stealth[length=4pt]},draw=tdTeal,line width=0.8pt},
+  link/.style={draw=tdLine,line width=0.5pt},
+  note/.style={text=tdMuted,font=\fontsize{6}{7.5}\selectfont,align=center},
+}
+\begin{document}
+\begin{tikzpicture}
+  % system as one closed block inside a dashed boundary
+  \node[block,text width=2.2cm,minimum height=1.0cm] (sys) {Fall detection\\system};
+  \node[draw=tdMuted,dashed,rounded corners=3pt,inner sep=0.28cm,fit=(sys)] (bnd) {};
+  \node[note,anchor=south west] at (bnd.north west) {System boundary};
+  % wearer (left)
+  \node[quiet,ellipse,text width=1.3cm,align=center,left=1.35cm of bnd] (wr) {Wearer};
+  \draw[flow] (wr) -- node[note,above,align=center]{motion /\\cancel} (bnd);
+  % broker and dashboard (right)
+  \node[quiet,text width=2.0cm,right=1.5cm of bnd] (pc) {Computer\\{\color{tdMuted}MQTT broker}};
+  \draw[flow] (bnd) -- node[note,above,align=center]{confirmed\\alert (MQTT)} (pc);
+  \node[quiet,text width=2.0cm,below=1.0cm of pc] (db) {Dashboard\\{\color{tdMuted}Raspberry Pi}};
+  \draw[flow] (pc) -- node[note,right]{push alert} (db);
+  % people reached by the dashboard
+  \node[quiet,ellipse,text width=1.45cm,align=center] (cg) at (db -| bnd) {Caregiver /\\family};
+  \node[quiet,ellipse,text width=1.45cm,align=center] (cf) at (db -| wr) {Care\\facility};
+  \draw[flow] (db) -- node[note,above]{alert} (cg);
+  \draw[flow] (db.south) |- ++(0,-0.55) -| node[note,pos=0.25,below]{alert} (cf.south);
+\end{tikzpicture}
+\end{document}
