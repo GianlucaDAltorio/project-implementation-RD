@@ -3,7 +3,7 @@
 Bench test of the waist board's reply time (`wait_ms`) with the watch's two Bluetooth settings
 (`BLE_FAST` in `src/FallDetector_trials`). Both devices worn as for the fall trials; 20 wrist knocks
 per run, about 9 s apart. The waist check marked the knocks `upright`, so no alerts were sent.
-Pass mark, set before testing: every reply at or under 200 ms (REQ-FD-02 sub-budget). The first
+Pass mark: every reply at or under 200 ms (REQ-FD-02 sub-budget). The first
 two runs have one extra impact after the 20th, not counted.
 
 | Run | Interval in use | Reply, 20 impacts | Within 200 ms |

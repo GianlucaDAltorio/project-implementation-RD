@@ -1,0 +1,177 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{cite}
+\setlength{\intextsep}{8pt}
+\renewcommand{\dbltopfraction}{0.9}\renewcommand{\dblfloatpagefraction}{0.8}\setcounter{dbltopnumber}{3}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.1}
+
+\graphicspath{{../../figures/generated/}{figures/generated/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1\linewidth}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Items to confirm before submission show in red. Make this empty to hide them.
+\newcommand{\chk}[1]{\textcolor{red}{\textbf{[#1]}}}
+
+\title{Fall Monitoring System for Elderly Care:\\ Gate 2 Proof-of-Concept Report}
+\author{
+    \IEEEauthorblockN{Gianluca D'Altorio}
+    \IEEEauthorblockA{Department of Computer Engineering Technology\\
+    Vanier College}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper reports the Gate 2 evidence for the fall monitoring system proposed in October 2026: a smartwatch and a waist-worn sensor board that detect a fall and alert a caregiver. The proof-of-concept (PoC) question asks whether combining wrist and waist motion and pressure signals separates falls from ordinary movement and delivers an alert in time over a degraded link. The pass criterion, fixed in the proposal, is a miss rate of at most 5\%, a false-alarm rate below 10\%, and every alert within 25\,s. One wearer performed 20 falls, 5 slow falls and 20 non-fall movements with the fused classifier, and 34 worn alerts were timed over strong and weak Wi-Fi links. No fall was missed (0 of 20; 95\% upper bound 13.9\%). False alarms were 5 of 20 (25\%, margin $-150$\%), and 31 of 34 alerts arrived within 25\,s (mean $17.6 \pm 7.5$\,s, worst 50.2\,s). Post-fall escalation, cancelling and cost passed, and the shorter Bluetooth interval brought 39 of 40 waist replies within 200\,ms. The PoC fails its pass criterion on false alarms and delivery time. We recommend integrate with conditions: reduce false alarms from hard sits, remove the on-watch delay before sending, and test a second wearer.
+\end{abstract}
+
+\begin{IEEEkeywords}
+fall detection, wearable, sensor fusion, MQTT, Bluetooth LE, proof of concept
+\end{IEEEkeywords}
+
+% ---------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+
+The project proposal, \emph{Fall Monitoring System for Elderly Care} (16 Oct.\ 2026)~\cite{proposal}, addresses older adults who fall and cannot call for help. Its objective is to detect at least 95\% of falls and deliver a confirmed alert to a caregiver and a care facility within 25\,s. The scope is fall detection from a wrist inertial measurement unit (IMU) on a smartwatch and from an IMU and barometer on a waist-worn board, built as a low-fidelity prototype; other health events, a fabricated board and an enclosure are out of scope. This is a single-author project: the author built, ran and measured every test reported here, and ``we'' refers to the author.
+
+The Gate 1 report (20 Nov.\ 2026)~\cite{gate1} recommended \emph{proceed with conditions}. No formal Gate 1 outcome was issued, so this paper takes the report's recommendation and its conditions as the Gate 1 baseline. Table~\ref{tab:conditions} lists its four conditions and how each was closed. Table~\ref{tab:deviations} lists every deviation from the proposal and from Gate 1, with its reason and approval. The largest is the concept: Gate 1 chose the watch-only concept, which measured 55\% false alarms, and Gate 2 tests the wrist and waist fusion concept that Gate 1 compared against it.
+
+This PoC was the priority because risk R1, ``miss or false-alarm targets not met on new people and sessions'', ranked first in the Gate 1 register ($P = 12$ of 16). In the failure mode and effects analysis (FMEA) of Sec.~\ref{sec:limits} it maps to F1 and F5.
+
+\input{table1_conditions}
+\input{table2_deviations}
+
+The PoC question, from the proposal, is: \emph{On a wearable device, does combining multiple independent acceleration, angular rotation and pressure signals reliably distinguish real falls from ordinary movement, and does it deliver a notification in time, even over a poor connection?} It passes only if, on trials not used for training, the miss rate is at most 5\% over 20 falls (REQ-FD-03), the false-alarm rate is below 10\% over 20 non-falls (REQ-FD-04), and every alert reaches the receiver within 25\,s on strong and weak links (REQ-FD-02), with the board-to-watch reply within 200\,ms. These thresholds trace to logbook entries L-01 to L-11 cited in the proposal, and the proposal was frozen in L-11 at the start of Gate 1.
+
+Section~\ref{sec:prototype} describes the prototype, Sec.~\ref{sec:method} the method, Sec.~\ref{sec:results} the results, Sec.~\ref{sec:discussion} the discussion, Sec.~\ref{sec:limits} the limits and risks, and Sec.~\ref{sec:conclusion} the recommendation.
+
+% ---------------------------------------------------------------
+\section{Prototype and Architecture}
+\label{sec:prototype}
+
+The tested subsystem is the whole chain from a fall to the receiver's screen, in the fusion concept. The watch is a Waveshare ESP32-S3-Touch-AMOLED-2.06~\cite{waveshare} whose 6-axis IMU is sampled at 238\,Hz ($\pm$8\,g). An impact above 2.5\,g opens a window from 1\,s before to 2\,s after the peak, from which the watch computes 14 motion features. It then asks the waist board for the same 14 features and the barometric height change $\Delta h$ over Bluetooth Low Energy (LE). The waist board is a breadboard with an ESP32, an MPU-6050 IMU~\cite{mpu6050} sampled at 238\,Hz and a BMP280 barometer~\cite{bmp280}, powered by a battery pack.
+
+The watch decides with a random forest (100 trees, depth 6)~\cite{sklearn} trained on the wrist and waist loggers of FallAllD~\cite{fallalld} and run on the watch as C code. Version~3 (v3) calls a fall when the fused probability reaches 0.324, except when the waist stayed upright: tilt under 30\textdegree{} and peak under 1.5\,g. If the board does not reply within 1.2\,s, the wrist-only model decides (threshold 0.30).
+
+A detected fall opens a 15\,s cancel window on the BOOT button. If not cancelled, the watch sends an alert over Message Queuing Telemetry Transport (MQTT)~\cite{mqtt} to a Mosquitto broker on a laptop, and a Raspberry Pi subscribed to the broker shows it and acknowledges it; the watch resends until the acknowledgement arrives. After the alert, 60\,s of stillness sends an escalation (a 1\,s block moves if its acceleration range exceeds 0.15\,g or its mean rotation 20\textdegree/s); with no escalation by 120\,s, the check ends.
+
+Table~\ref{tab:interfaces} lists the interfaces. No interface control document was frozen at Gate 1, so the IDs are new. The budgets are the 25\,s delivery limit (15\,s cancel window plus 10\,s), the 200\,ms board-to-watch sub-budget, and the \$200 cost cap. The tested firmware is commit 9ae3f9a on branch \texttt{stage2-testing-prototype}, and the submitted paper and code are tagged v3.0~\cite{repo}.
+
+Three things changed since the Gate 1 concept: the waist board is now part of the decision, the classifier is v3, and the watch requests a 7.5--15\,ms Bluetooth connection interval instead of the stack default of 50\,ms (the core specification allows 7.5\,ms to 4\,s~\cite{btcore}).
+
+As Gate 1 condition 1 required, we re-scored the Gate 1 concept comparison with the measured values and the frozen weights (Table~\ref{tab:rescore}). Concept A still scores higher, 3.30 against 3.00, because cost and remaining uncertainty carry 45\% of the weight. We carry concept C forward regardless, for two reasons. First, the PoC question asks whether combining acceleration, angular rotation and pressure signals from independent sources separates falls from ordinary movement; the barometer and the second IMU are only on the waist board, so concept A cannot answer the question at all. Second, A measured 55\% false alarms, more than five times the REQ-FD-04 limit, and fusion is the only concept that lowered false alarms on the same movements (18 to 11 of 20 at Gate 1, 12 to 5 of 20 with v3). The weighted sum encodes neither the PoC question nor a requirement that a concept cannot meet, so this choice is stated here.
+
+\input{table3_interfaces}
+\input{table3_rescore}
+
+% ---------------------------------------------------------------
+\section{Method and Setup}
+\label{sec:method}
+
+Table~\ref{tab:method} lists the four tests with their variables, baselines and run counts. All tests used one wearer (the author), indoors at room temperature, with the watch on its own battery. Every trial was marked on the watch with the BOOT button and logged to its SD card; the Pi logged each message it received.
+
+\textbf{T1, detection (L-20).} We performed 20 scripted falls onto a mat, 5 slow falls ending seated or half upright, and 20 non-fall movements from a fixed list. One BOOT press started a fall trial and two a non-fall trial. A trial counted as detected, or as a false alarm, if the watch called a fall within 15\,s of the mark; we cancelled each called fall with BOOT, which also tested REQ-FD-05. The watch also logged the wrist-only probability for each impact, so both models were scored on the same movements. The v3 threshold was chosen on FallAllD (leave-one-subject-out, misses at most 5\%) before these trials.
+
+\textbf{T2 and T4, delivery and post-fall check (L-20, L-21).} We fell onto the mat wearing both devices and left each alert uncancelled. After the fall we either lay still, standing in for an incapacitated wearer, or got up and moved. Strong-link runs were near the router or at a spot with similar signal, and weak-link runs at the weakest spot found in the house; the watch logged its signal strength with each message. The delay is the Pi's arrival time minus the watch's detection time, both set by the Network Time Protocol (NTP), and includes the 15\,s cancel window.
+
+\textbf{T3, waist reply (L-22).} With both devices worn, we knocked the wrist on a table 20 times, about 9\,s apart, for each of three runs: the default interval, the 15\,ms interval, and the 15\,ms interval after rebuilding with the display library version used for the fresh-machine build.
+
+\textbf{Statistics.} For $n$ runs $x_i$ we report the mean and sample spread,
+\begin{equation}
+\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i, \qquad s = \sqrt{\frac{\sum_{i=1}^{n}(x_i - \bar{x})^2}{n-1}}.
+\end{equation}
+Every threshold in this paper is a maximum, so the margin measures how far below the maximum a result sits:
+\begin{equation}
+m = \frac{x_\mathrm{thr} - x_\mathrm{meas}}{x_\mathrm{thr}} \times 100\,\%,
+\label{eq:margin}
+\end{equation}
+A positive margin means the result is under the limit; a negative margin means it went over. We compute it twice, from the mean and from the worst run. For rates such as the miss rate, we give the count (for example, 0 of 20) and the 95\% bound: the highest true rate that is still consistent with that count~\cite{clopper}.
+
+\textbf{Excluded trials.} The non-fall session has 22 marks for 20 trials; which two were repeats was not recorded, so the first five of each affected block were kept (any choice gives 4 to 6 false alarms). The 20 falls were run in two sessions (11 and 9). In T4, recovery trials ended with ``I'm OK'' before 60\,s were left out, since they cannot show the escalation being withheld, as were two trials cut off when the watch battery ran out. In T3, one extra impact after the 20th in two runs was not counted. While investigating long replies we also ran two firmware variants (a faster display bus and a higher Bluetooth task priority) and runs with knocks 4--5\,s apart; both changes were reverted and these runs are recorded in the logbook (L-22) but not used. Every exclusion is listed in the analysis scripts~\cite{repo}.
+
+\input{table4_method}
+
+% ---------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+
+Table~\ref{tab:results} gives each result against its threshold, Table~\ref{tab:runs} lists every run, and Fig.~\ref{fig:results} plots them.
+
+\input{table7_runs}
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{gate2_results.pdf}
+    \caption{Every v3 run against its threshold. (a) All 20 falls and 5 slow falls were called; 5 of 20 non-falls were false alarms, and the waist check stopped 6 more above the threshold (open markers). (b) 31 of 34 worn alerts arrived within 25\,s. (c) The 15\,ms interval brought waist replies under 200\,ms in 39 of 40 impacts, against 4 of 20 at the default 50\,ms.}
+    \label{fig:results}
+\end{figure*}
+
+\input{table5_results}
+
+\textbf{Detection.} Figure~\ref{fig:results}(a) shows that v3 called all 20 falls and all 5 slow falls, with the lowest fall probability at 0.54. It raised 5 false alarms in 20 non-falls (25\%): three hard sits, one arm swing or clap, and one wrist knock. The 95\% lower bound of 10.4\% is above the 10\% limit. On the same impacts the wrist-only model raised 12 false alarms and missed one fall and one slow fall.
+
+\textbf{Delivery.} Figure~\ref{fig:results}(b) shows that every one of the 34 alerts arrived, and 31 within 25\,s. The three late alerts took 50.2\,s (strong link, $-68$\,dBm), 29.9\,s ($-79$\,dBm) and 39.9\,s ($-76$\,dBm). In all three the delay occurred on the watch before the first send; the Pi received each message within a few seconds of it leaving the watch.
+
+\textbf{Waist reply.} Figure~\ref{fig:results}(c) shows that the default 50\,ms interval met the 200\,ms sub-budget in 4 of 20 replies. The 15\,ms interval met it in 20 of 20 on the first build and 19 of 20 on the final build, whose worst reply was 248\,ms.
+
+\textbf{Post-fall check, cost and build.} All 15 still trials escalated at 60.0\,s of stillness and none of the 13 recovery trials did. The wearable hardware costs \$169.29: watch \$51.64 and sensors with the SD card \$64.86 (receipts); ESP32 \$9.50, breadboard \$5.48, printed base \$0.77 (with 30\% scrap), battery pack \$27.06 and two cables \$9.98 (current listings). The receiving side (Raspberry Pi kit, \$72.42, and laptop) is outside the cap. Both firmware images built and flashed on a second PC once the setup guide listed the library versions and board settings.
+
+\textbf{Verdict.} REQ-FD-04 and REQ-FD-02 fail, REQ-FD-03 passes on the point estimate only, and REQ-FD-01, 05, 06 and 07 pass. The PoC therefore fails its pass criterion as written.
+
+\input{table6_fmea}
+
+% ---------------------------------------------------------------
+\section{Discussion}
+\label{sec:discussion}
+
+\textbf{False alarms.} Offline, v3 predicted 2.7\% false alarms on FallAllD at the same threshold; we measured 25\%. FallAllD's daily activities do not include deliberate hard sits, and a hard sit loads the waist like a fall onto a seat: tilt and peak pass the waist check. The input we trust least is therefore the training set as a stand-in for our own movements. The trade-off is visible in Fig.~\ref{fig:results}(a): two slow falls ending seated scored 0.55 and 0.63, close to the hard sits, so raising the threshold or tightening the waist check would remove false alarms at the cost of slow falls.
+
+\textbf{Delivery.} We predicted 15\,s plus under 0.5\,s of network time, from the Gate 1 runs (15.0--15.4\,s on connected links). The median, 15.2\,s, matches. The three outliers were held on the watch before sending, on a busy network or at the weakest signal; the watch does not yet log reconnects, so the exact cause is unexplained.
+
+\textbf{Waist reply.} The Gate 1 mitigation for R3 predicted that a shorter interval would bring replies under 200\,ms. The first build confirmed it (worst 155\,ms). The final build's single 248\,ms reply is unexplained; runs with knocks closer together produced more long replies. It adds under 0.3\,s to the 25\,s budget.
+
+These results keep fusion in the plan and point the false-alarm work at hard sits, and the delivery work at the watch's send path rather than the network.
+
+% ---------------------------------------------------------------
+\section{Limits and Risks}
+\label{sec:limits}
+
+The evidence does not establish the following. It comes from one wearer, a young adult performing scripted falls onto a mat, not an older adult falling unexpectedly. One prototype was tested, indoors, in sessions under one hour. Twenty falls cannot show a miss rate of at most 5\%: with no misses, 59 falls are needed for a 95\% upper bound under 5\%. Battery life was not measured, although the shorter Bluetooth interval likely raises consumption, and the watch shut down twice at low battery. The setup guide was corrected but not followed from scratch on a clean machine.
+
+The parts of the proposal that remain unproven are REQ-FD-03 at 95\% confidence, REQ-FD-04, REQ-FD-02 on the weak link, and REQ-FD-08 from a clean checkout. The proposal's risk register asked for one or more new people under R1; none was tested.
+
+Table~\ref{tab:fmea} links each remaining risk to an FMEA row. The FMEA was built at Gate 2 from the Gate 1 register, with occurrence scored from the measurements above. F1 ranks first because a missed fall is severe and nothing else detects it; F2 is new, from the battery shutdowns. The last column gives the next measurement for each.
+
+
+% ---------------------------------------------------------------
+\section{Conclusion and Recommendation}
+\label{sec:conclusion}
+
+\textbf{Verdict: fail.} False alarms were 25\% against a limit of 10\% (margin $-150$\%), and 3 of 34 alerts exceeded 25\,s (worst run $-100.6$\%). The miss rate, 0 of 20, meets 5\% on the point estimate but not at 95\% confidence (13.9\%).
+
+\textbf{Outcome: integrate with conditions.} The chain works end to end: every fall was detected, every alert arrived, escalation behaved as specified, and cost is within the cap. The shortfalls are located: hard sits, and a hold on the watch before sending. Integration may begin while these conditions close in parallel, all owned by the author:
+\begin{enumerate}
+\item False alarms under 10\% on 20 labelled non-falls including hard sits, with the slow falls still detected, by 12 Mar.\ 2027.
+\item Every alert within 25\,s on the weak link, with reconnects logged on the watch, by 26 Feb.\ 2027.
+\item A second wearer for falls and non-falls (R1), by 12 Mar.\ 2027.
+\item Battery runtime measured with the 15\,ms interval, and a clean-machine build, by 12 Feb.\ 2027.
+\end{enumerate}
+
+\textbf{Schedule variance.} The Gate 1 report set no dated schedule, so the planned value is the seven Gate 2 tasks in Table~\ref{tab:conditions}, each worth 1: $\mathrm{PV} = 7$, $\mathrm{EV} = 5.75$, and $\mathrm{SV} = \mathrm{EV} - \mathrm{PV} = -1.25$ tasks, or $-18$\% of the planned scope.
+
+The outcome does not change the proposal's scope: the waist board was in scope, and no requirement changed. The next step is the hard-sit retest of condition~1.
+
+\textbf{AI assistance.} The watch and waist board firmware, the analysis scripts and initial drafts were written with Anthropic's Claude Opus 5.5~\cite{claudeopus}, used throughout the project, and Claude Sonnet 5.5~\cite{claudesonnet}, used to reorganize the repository and to review the Gate 2 guide. We tested the firmware on the hardware, and the results were computed from the SD card and Pi logs with the analysis scripts in the repository~\cite{repo}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

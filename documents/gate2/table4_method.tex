@@ -1,0 +1,19 @@
+% Table 4: the four tests.
+\begin{table*}[!t]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\caption{Four tests, all run by the author wearing both devices, cover the three PoC thresholds (REQ-FD-02, 03, 04) and REQ-FD-01, 05 and 06.}
+\label{tab:method}
+\begin{tabularx}{\linewidth}{@{}L{0.1} L{0.14} L{0.16} Y L{0.06} L{0.16}@{}}
+\toprule
+Test & Independent variable & Dependent variable & Controlled variables and baseline & $n$ & Instrument, resolution \\
+\midrule
+T1 Detection (REQ-FD-03, 04, 05) & Trial type: fall, slow fall, non-fall & Fall called within the 15\,s trial window & Model v3, trigger 2.5\,g; falls onto a mat; non-falls in a fixed order (sitting normally and hard, arm swings and clapping, wrist knocks, walking and stairs, sit-to-stand). Baseline: wrist-only probability logged for the same impacts. & 20, 5, 20 & Watch SD log; probability to 0.0001 \\
+T2 Delivery (REQ-FD-01, 02) & Link: strong ($-52$ to $-72$\,dBm) or weak ($-72$ to $-79$\,dBm) & Delay from detection on the watch to arrival at the Pi & Worn falls, no cancel; home 2.4\,GHz Wi-Fi; broker on a laptop; Pi acknowledges, watch resends. Baseline: Gate 1 runs. & 24, 10 & NTP-synced clocks, 0.01\,s; offset not measured \\
+T3 Waist reply (REQ-FD-02) & Connection interval: 50\,ms (default) or 15\,ms & Time from request to features received (\texttt{wait\_ms}) & 20 wrist knocks about 9\,s apart; waist check stopped every alert. Baseline: default interval. & 20 per run, 3 runs & Watch clock, 1\,ms \\
+T4 Post-fall (REQ-FD-06) & After the fall: lie still or get up and move & Escalated or not; time to escalation & Same falls as T2; movement limits 0.15\,g and 20\textdegree/s per 1\,s block. & 15, 13 & Watch SD log, 0.1\,s \\
+\bottomrule
+\end{tabularx}
+\end{table*}

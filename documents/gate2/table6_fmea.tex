@@ -1,0 +1,23 @@
+% Table 6: FMEA built at Gate 2 from the Gate 1 risk register.
+\begin{table*}[!t]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\caption{A missed fall (F1) and a flat watch battery (F2) rank highest. FMEA built on 8 Dec.\ 2026 from the Gate 1 risk register (R1--R7). Severity $S$, occurrence $O$ and detection $D$ run from 1 to 10 (10 worst); the risk priority number is $\mathrm{RPN} = S \times O \times D$. Occurrence uses the Gate 2 measurements.}
+\label{tab:fmea}
+\begin{tabularx}{\linewidth}{@{}l l L{0.17} L{0.14} c L{0.14} L{0.13} c Y@{}}
+\toprule
+ID & Risk & Failure mode & Effect & $S$ & $O$ (evidence) & $D$ (reason) & RPN & Next action and measurement \\
+\midrule
+F1 & R1 & Fall not detected & No alert; wearer gets no help (N1) & 10 & 4 (0 of 20; bound 13.9\%) & 9 (nothing else catches it) & 360 & Run at least 59 falls, including a second wearer, to bound the miss rate at 5\% \\
+F2 & new & Watch battery runs out & No detection or alerts & 10 & 4 (two shutdowns in the weak-link run) & 5 (no low-battery warning) & 200 & Show battery level, send a low-battery message; measure runtime with the 15\,ms interval \\
+F3 & R4 & Alert arrives after 25\,s & Caregiver told late (N4, N7) & 6 & 5 (3 of 34) & 5 (resend ensures arrival, not timing) & 150 & Log Wi-Fi reconnects on the watch; find and remove the hold before the first send \\
+F4 & R7, R2 & Incapacitated wearer not escalated & Severity not reported (N5) & 9 & 2 (15 of 15 escalated) & 7 (no one knows it should have) & 126 & Repeat still trials with a second wearer and longer lying times \\
+F5 & R1 & Hard sit called a fall & Nuisance alert; wearer may stop wearing it (N3) & 5 & 7 (5 of 20) & 3 (wearer cancels in 15\,s) & 105 & Add hard sits to training; retest on 20 labelled non-falls with the slow falls kept \\
+F6 & R5 & Waist board unavailable; wrist-only fallback & More false alarms (18 vs 11 of 20, Gate 1) & 4 & 3 (one 1.2\,s timeout at Gate 1) & 6 (no sign to the wearer) & 72 & Count fallbacks per session; show link state on the watch \\
+F7 & R6 & Watch restarts while reconnecting & Session lost; alert delayed & 8 & 1 (none since the Gate 1 fix) & 5 & 40 & Keep logging restart reasons \\
+F8 & R3 & Waist reply over 200\,ms & Under 0.3\,s added to 25\,s & 2 & 3 (1 of 20) & 2 (every reply logged) & 12 & Log Bluetooth events around slow replies \\
+\bottomrule
+\end{tabularx}
+\end{table*}

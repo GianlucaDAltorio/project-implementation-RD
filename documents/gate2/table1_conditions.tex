@@ -1,0 +1,24 @@
+% Table 1: Gate 1 conditions, how each was closed, and earned value.
+\begin{table}[!t]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\caption{Gate 1 conditions~\cite{gate1}: four of the seven tasks are closed, two are partly done and one is open, for an earned value (EV) of 5.75 against a planned value (PV) of 7. Each task has PV 1; EV is the fraction done.}
+\label{tab:conditions}
+\begin{tabularx}{\linewidth}{@{}L{0.24} Y c c@{}}
+\toprule
+Condition & Gate 2 evidence & Status & EV \\
+\midrule
+1: false alarms under 10\% on 20 labelled non-falls, or re-scope & v3 fused model, fixed activity list: 5 of 20 (25\%). No re-scope. & Open & 0.5 \\
+2: worn trials lying still after a fall (R7) & 15 of 15 still trials escalated, 13 of 13 recovery trials did not. & Closed & 1 \\
+3a: delivery tests, 20 trials per link condition & 24 strong-link and 10 weak-link alerts (30 of the 40 planned). & Partly & 0.75 \\
+3b: shorter Bluetooth connection interval & 15\,ms against the 50\,ms default, 20 replies each. & Closed & 1 \\
+4a: waist board receipts & \$169.29 against the \$200 cap. & Closed & 1 \\
+4b: build on a fresh machine & Both boards built on a second PC after fixing the setup guide; not repeated from scratch. & Partly & 0.5 \\
+Gate 2 paper & This paper. & Closed & 1 \\
+\midrule
+Total (PV = 7) & & & 5.75 \\
+\bottomrule
+\end{tabularx}
+\end{table}

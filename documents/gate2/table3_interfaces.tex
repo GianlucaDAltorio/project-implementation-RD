@@ -1,0 +1,20 @@
+% Table 3: interfaces of the tested chain.
+\begin{table}[!t]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\caption{The tested chain crosses five interfaces; the 200\,ms reply budget applies to I2 and the 25\,s delivery budget to I3 and I4.}
+\label{tab:interfaces}
+\begin{tabularx}{\linewidth}{@{}l L{0.2} Y L{0.2}@{}}
+\toprule
+ID & Link & Content & Budget \\
+\midrule
+I1 & IMUs to MCUs, I2C & Accelerometer and gyroscope, 238\,Hz, $\pm$8\,g; barometer on the waist & 238\,Hz held \\
+I2 & Watch and waist board, Bluetooth LE & Watch requests; board returns 14 motion features and height change $\Delta h$ & Reply $\le$\,200\,ms; 1.2\,s timeout \\
+I3 & Watch to broker, MQTT over 2.4\,GHz Wi-Fi & Fall, escalation and cancel messages & $\le$\,25\,s from detection \\
+I4 & Pi to watch, MQTT & Acknowledgement; the watch resends until it arrives & Within I3 \\
+I5 & Wearer to watch, BOOT button & Cancel before sending; ``I'm OK'' after & 15\,s cancel window \\
+\bottomrule
+\end{tabularx}
+\end{table}
