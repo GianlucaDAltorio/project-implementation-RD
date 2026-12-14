@@ -18,7 +18,7 @@ plt.rcParams.update({
 })
 
 # v3 worn trials: 0/20 falls missed, 5/20 non-falls alarmed, 3/34 alerts over 25 s
-labels = ["Falls missed\n0 of 20\nlimit ≤ 5%", "False alarms\n5 of 20\nlimit < 10%", "Alerts over 25 s\n3 of 34\nlimit: none"]
+labels = ["Falls missed\n0 of 20\nlimit ≤ 5%", "False alarms\n5 of 20\nlimit < 10%", "Alerts over 25 s\n3 of 34\nlimit: 0 of 34"]
 measured = [0 / 20 * 100, 5 / 20 * 100, 3 / 34 * 100]
 limits = [5, 10, 0]
 value_text = ["0%", "25%", "8.8%"]

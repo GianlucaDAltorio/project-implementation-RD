@@ -53,7 +53,7 @@
 \begin{frame}
 \begin{canvas}
   \tdheader{A fall at home alone can go unnoticed\\until it is too late}
-  \node[td body=13.6cm] at (\tdL,5.75) {Many older adults choose to live on their own. One who falls may have no reliable way to call for help, and family or caregivers may not know until it is too late [2].};
+  \node[td body=13.6cm] at (\tdL,5.75) {Many older adults choose to live on their own. One who falls may have no reliable way to call for help, and family or caregivers may not know until it is too late [1].};
   \foreach \x/\who/\id/\need in {
       \tdL/Wearer/N1/{“If I fall and can’t get up, I need help to come without me having to do anything.”},
       5.85/Caregiver or family/N4/{“I need to be notified immediately if something happens.”},
@@ -82,7 +82,7 @@
     \draw[td hairline] (\tdL,\yy-0.95) -- (7.1,\yy-0.95);
   }
   \tdfigure{7.55}{6.0}{7.15}{figures/context.pdf}
-  \node[td caption=7.1cm] at (7.55,2.55) {The system is one closed block. Arrows show what crosses its boundary [2].};
+  \node[td caption=7.1cm] at (7.55,2.55) {The system is one closed block. Arrows show what crosses its boundary [1].};
 \end{canvas}
 \end{frame}
 
@@ -92,10 +92,10 @@
 \begin{canvas}
   \tdheader{Four watch limits and one custom board}
   \foreach \k/\id/\lim/\why/\src in {
-      0/C1/{6-axis motion sensor (wrist)}/{The fall model runs on its data}/{Vendor wiki [5]},
-      1/C2/{Bluetooth 5 (LE)}/{Links the watch and waist board}/{Vendor wiki [5]},
-      2/C3/{2.4\,GHz Wi-Fi (802.11 b/g/n)}/{Carries the MQTT alert}/{Datasheet [6]},
-      3/C4/{ESP32-S3R8, dual core, up to 240\,MHz}/{The model must run in real time on it}/{Vendor wiki [5]}}{%
+      0/C1/{6-axis motion sensor (wrist)}/{The fall model runs on its data}/{Proposal [1]},
+      1/C2/{Bluetooth 5 (LE)}/{Links the watch and waist board}/{Proposal [1]},
+      2/C3/{2.4\,GHz Wi-Fi (802.11 b/g/n)}/{Carries the MQTT alert}/{Proposal [1]},
+      3/C4/{ESP32-S3R8, dual core, up to 240\,MHz}/{The model must run in real time on it}/{Proposal [1]}}{%
     \pgfmathsetmacro\yy{6.15-\k*1.0}
     \node[text=tdTeal,font=\fontsize{9}{9}\selectfont\bfseries,anchor=north west,inner sep=0] at (\tdL,\yy) {\id};
     \node[td body=5.0cm,text=tdText] at (\tdL+0.85,\yy+0.02) {\lim};
@@ -106,7 +106,7 @@
   \fill[tdPanel,rounded corners=0.2cm] (9.35,6.2) rectangle (\tdR,2.25);
   \node[text=tdTeal,font=\fontsize{5.8}{7}\selectfont\bfseries,anchor=north west,inner sep=0] at (9.7,5.9) {CUSTOM HARDWARE};
   \node[td h2=4.6cm] at (9.7,5.5) {Waist board};
-  \node[td body=4.6cm] at (9.7,4.95) {ESP32 with Bluetooth LE, MPU6050 motion sensor and BMP280 air-pressure sensor, on a breadboard with its own power. Worn apart from the watch, so the two talk over Bluetooth LE [2].};
+  \node[td body=4.6cm] at (9.7,4.95) {ESP32 with Bluetooth LE, MPU6050 motion sensor and BMP280 air-pressure sensor, on a breadboard with its own power. Worn apart from the watch, so the two talk over Bluetooth LE [1].};
 \end{canvas}
 \end{frame}
 
@@ -115,7 +115,7 @@
 \begin{frame}
 \begin{canvas}
   \tdheader{Three measurable requirements set the pass marks}
-  \node[td body=13.6cm] at (\tdL,6.1) {Each has an identifier and a pass mark, fixed in the proposal before any testing [2].};
+  \node[td body=13.6cm] at (\tdL,6.1) {Each has an identifier and a pass mark, fixed in the proposal before any testing [1].};
   \foreach \cx/\val/\ttl/\txt in {
       3.4/{$\leq$\,5\%}/Falls missed/{At most 1 in 20 real falls (REQ-FD-03)},
       8.0/{$<$\,10\%}/False alarms/{Under 1 in 10 everyday movements (REQ-FD-04)},
@@ -134,7 +134,7 @@
 \begin{canvas}
   \tdheader{Top risk: the targets may not carry over}
   \foreach \k/\yy/\hl/\ttl/\txt in {
-      0/6.15/5.15/{Top uncertainty (R1)}/{Thresholds tuned on development data may not carry over, so misses or false alarms could exceed their limits. Rated likely [2].},
+      0/6.15/5.15/{Top uncertainty (R1)}/{Thresholds tuned on development data may not carry over, so misses or false alarms could exceed their limits. Rated likely [1].},
       1/4.95/3.15/{PoC that tests it}/{On a wearable device, does combining multiple independent acceleration, angular rotation, and pressure signals reliably distinguish real falls from ordinary movement, and does it deliver a notification in time, even over a poor connection?},
       2/2.95/1.6/{Pass mark, set before measuring}/{All three requirements met (REQ-FD-03, -04 and -02), scored on fresh trials the model never saw.}}{%
     \node[text=tdTeal,font=\fontsize{16}{16}\selectfont\bfseries,anchor=north west,inner sep=0] at (\tdL,\yy) {0\the\numexpr\k+1\relax};
@@ -152,7 +152,7 @@
   \tdheader{The watch and the waist board\\decide together before an alert goes out}
   \node[td body=6.4cm] at (\tdL,5.75) {Both devices measure motion, and one model on the watch looks at both. If the waist stayed upright (tilt under 30$^\circ$, peak under 1.5\,g), it is not a fall.};
   \node[td h2=6.4cm] at (\tdL,3.85) {How it was tested};
-  \node[td body=6.4cm] at (\tdL,3.35) {Model trained on the public FallAllD dataset [1]. On a crash mat: 20 falls, 20 everyday movements, and 34 alerts on strong and weak Wi-Fi.};
+  \node[td body=6.4cm] at (\tdL,3.35) {Model trained on the public FallAllD dataset [7]. On a crash mat: 20 falls, 20 everyday movements, and 34 alerts on strong and weak Wi-Fi.};
   \tdfigure{\tdC-0.1}{5.85}{6.0}{figures/system-flow.pdf}
   \node[td caption=6.2cm] at (\tdC,1.75) {Detection runs on the watch. Alerts travel over Wi-Fi (MQTT) to a Raspberry Pi dashboard.};
 \end{canvas}
@@ -170,7 +170,7 @@
     \node[td h2=2.4cm,anchor=north east,align=right] at (\tdR,\yy+0.02) {\val};
     \draw[td hairline] (\tdC+0.4,\yy-0.45) -- (\tdR,\yy-0.45);
   }
-  \node[td body=5.8cm] at (\tdC+0.4,2.55) {Most false alarms were hard sits. The 3 late alerts (30\textendash 50\,s) were held up on the watch before sending.};
+  \node[td body=5.8cm] at (\tdC+0.4,2.55) {Most false alarms were hard sits. The 3 late alerts (29.9\textendash 50.2\,s) were held up on the watch before sending.};
 \end{canvas}
 \end{frame}
 
@@ -181,13 +181,13 @@
   \tdheader{Where I used AI, and how I checked it}
   \foreach \t/\x in {USE/\tdL, TOOL/6.4, HOW IT WAS VERIFIED/9.1}{%
     \node[text=tdTeal,font=\fontsize{5.8}{7}\selectfont\bfseries,anchor=north west,inner sep=0] at (\x,6.35) {\t};}
-  \node[td caption=13cm] at (\tdL,1.78) {Claude (Anthropic), Oct\textendash Dec 2026 [4].};
+  \node[td caption=13cm] at (\tdL,1.78) {Claude Opus 5.5 [9] and Claude Sonnet 5.5 [13] (Anthropic), Oct.\textendash Dec.\ 2026.};
   \draw[td hairline] (\tdL,6.0) -- (\tdR,6.0);
   \foreach \yy/\hl/\use/\tool/\how in {
-      5.85/4.83/{Watch and waist-board firmware (fall detection, SD logging, MQTT alerts, Bluetooth link)}/{Claude}/{Compiled, flashed and run on the hardware; behaviour checked in worn trials and SD logs},
-      4.68/3.96/{Model training pipeline and C export}/{Claude}/{C output compared against the Python model with parity tests},
-      3.81/3.09/{Trial analysis scripts (detection, delivery, post-fall)}/{Claude}/{Results checked against raw logs and trial notes},
-      2.94/1.92/{Drafting, logbook entries}/{Claude, with the instructor’s presentation skill}/{Reviewed and edited by me; numbers checked against the logbook and results files}}{%
+      5.85/4.83/{Watch and waist-board firmware (fall detection, SD logging, MQTT alerts, Bluetooth link)}/{Claude Opus 5.5}/{Compiled, flashed and run on the hardware; behaviour checked in worn trials and SD logs},
+      4.68/3.96/{Model training pipeline and C export}/{Claude Opus 5.5}/{C output compared against the Python model with parity tests},
+      3.81/3.09/{Trial analysis scripts (detection, delivery, post-fall)}/{Claude Opus 5.5}/{Results checked against raw logs and trial notes},
+      2.94/1.92/{Drafting, logbook entries}/{Claude Opus 5.5, with the instructor’s presentation skill}/{Reviewed and edited by me; numbers checked against the logbook and results files}}{%
     \node[td body=5.1cm,text=tdText,font=\fontsize{6.5}{8.5}\selectfont] at (\tdL,\yy) {\use};
     \node[td body=2.5cm,font=\fontsize{6.5}{8.5}\selectfont] at (6.4,\yy) {\tool};
     \node[td body=5.6cm,font=\fontsize{6.5}{8.5}\selectfont] at (9.1,\yy) {\how};
@@ -197,27 +197,26 @@
 \end{frame}
 
 %% ================================================================ 11 NEXT STEPS (key takeaways)
-\begin{frame}{Conditional pass, with two conditions}
+\begin{frame}{Verdict: fail; integrate with conditions}
   \begin{itemize}
-    \item{} \textcolor{tdText}{Detection works:} 20 of 20 falls caught, against a limit of at most 5\% missed.
-    \item{} \textcolor{tdText}{C1 False alarms (25\%, limit $<$\,10\%):} add a posture feature from after the impact, check FallAllD misses stay $\leq$\,5\%. Pass if at most 1 of 20 new non-falls alarms.
-    \item{} \textcolor{tdText}{C2 Late alerts (3 of 34):} log Wi-Fi and broker reconnections, rerun 10 strong- and 10 weak-link trials. Pass if every alert arrives within 25\,s.
-    \item{} \textcolor{tdText}{Next milestone: integrate with conditions,} both closed by Week 3 of the next project course. Limit: one wearer, scripted falls on a mat.
+    \item{} \textcolor{tdText}{Detection:} 20 of 20 falls caught; the $\leq$\,5\% target is met, but the 95\% bound is 13.9\%.
+    \item{} \textcolor{tdText}{False alarms:} 5 of 20 (25\%), against a limit under 10\%.
+    \item{} \textcolor{tdText}{Alerts:} 31 of 34 within 25\,s.
+    \item{} \textcolor{tdText}{Conditions:} (1) false alarms under 10\% with hard sits included, by 12 Mar.\ 2027; (2) every alert within 25\,s on the weak link, by 26 Feb.\ 2027; (3) a second wearer, by 12 Mar.\ 2027; (4) battery runtime and a clean-machine build, by 12 Feb.\ 2027.
+    \item{} \textcolor{tdText}{Limit:} one wearer, scripted falls on a mat.
   \end{itemize}
   \vspace{14pt}
-  {\color{tdTeal}\fontsize{10}{13}\selectfont\bfseries Detection works, false alarms and alert delivery need two fixes before integration.\par}
+  {\color{tdTeal}\fontsize{10}{13}\selectfont\bfseries Detection works; false alarms and late alerts are the gaps to close.\par}
 \end{frame}
 
 %% ================================================================ 12 REFERENCES (match the paper's list)
 \section{References}
 \begin{frame}{References}
   \fontsize{7}{10}\selectfont\color{tdMuted}
-  \par\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textcolor{tdTeal}{[1]}}M. Saleh, M. Abbas, and R. B. Le Jeann\`es, “FallAllD: An open dataset of human falls and activities of daily living for classical and deep learning applications,” \emph{IEEE Sensors J.}, vol.~21, no.~2, pp.~1849\textendash 1858, 2021.\par\medskip
-  \par\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textcolor{tdTeal}{[2]}}G. D’Altorio, “Fall detection and caregiver alert: Project proposal,” Vanier College, 247-519-VA, Oct. 2026.\par\medskip
-  \par\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textcolor{tdTeal}{[3]}}G. D’Altorio, “Stage 1 concept and feasibility report (Gate 1),” Vanier College, 247-519-VA, 2026.\par\medskip
-  \par\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textcolor{tdTeal}{[4]}}Anthropic, \emph{Claude} (large language model), used for firmware, analysis scripts and initial drafting; outputs checked against test logs, Dec. 2026.\par\medskip
-  \par\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textcolor{tdTeal}{[5]}}Waveshare, “ESP32-S3-Touch-AMOLED-2.06,” Waveshare Wiki. [Online]. Available: https://docs.waveshare.com/ESP32-S3-Touch-AMOLED-2.06\par\medskip
-  \par\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textcolor{tdTeal}{[6]}}Espressif Systems, “ESP32-S3 series datasheet.” [Online]. Available: https://www.espressif.com\par\medskip
+  \par\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textcolor{tdTeal}{[1]}}G. D’Altorio, “Fall monitoring system for elderly care: Project proposal,” Project I, Vanier College, Montreal, QC, Canada, Oct.\ 2026, repository tag v1.0.\par\medskip
+  \par\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textcolor{tdTeal}{[7]}}M. Saleh, M. Abbas, and R. Le Bouquin Jeann\`es, “FallAllD: An open dataset of human falls and activities of daily living for classical and deep learning applications,” \emph{IEEE Sensors Journal}, vol.~21, no.~2, pp.~1849\textendash 1858, 2021.\par\medskip
+  \par\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textcolor{tdTeal}{[9]}}Anthropic, “Claude Opus 5.5,” large language model (claude.ai), prompt: “I want to do the Bluetooth testing next. Can you update the code [\ldots],” accessed Oct.\textendash Dec.\ 2026.\par\medskip
+  \par\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{\textcolor{tdTeal}{[13]}}Anthropic, “Claude Sonnet 5.5,” large language model (claude.ai), prompt: “Can you put the readme files [\ldots] in their own folder,” accessed Nov.~29\textendash Dec.~8, 2026.\par\medskip
 \end{frame}
 
 \end{document}
